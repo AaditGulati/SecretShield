@@ -1,0 +1,9 @@
+$ python scripts/run_demo.py
+# executed 2026-11-30T21:12:42+05:30 | exit 0 | 0.9s
+
+vulnerable_sample.py: exit 1
+secure_sample.py: exit 0
+mixed_sample.py: exit 1
+false_positive_sample.py: exit 1
+vulnerable_config.json: exit 1
+vulnerable_config.env: exit 1

@@ -1,0 +1,3 @@
+# Store every file byte-for-byte. Evidence manifests record SHA-256 hashes of
+# files as they were produced, so no line-ending conversion is applied.
+* -text

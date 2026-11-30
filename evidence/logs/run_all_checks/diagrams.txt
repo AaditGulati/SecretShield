@@ -1,0 +1,4 @@
+$ python scripts/build_diagrams.py
+# executed 2026-11-30T21:15:14+05:30 | exit 0 | 0.1s
+
+wrote D:\SecretShield\evidence\diagrams\architecture.svg and D:\SecretShield\evidence\diagrams\threat_model_dataflow.svg

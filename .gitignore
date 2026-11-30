@@ -1,0 +1,27 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Real environment files and Streamlit secrets must never be committed.
+# (samples/ only contains synthetic, non-functional values.)
+.env
+*.env
+!samples/*.env
+.streamlit/secrets.toml
+
+# Third-party binaries downloaded for the comparative evaluation
+tools/
+
+# Local scratch output
+.scratch/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

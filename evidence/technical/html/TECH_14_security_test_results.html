@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>TECH_14 - Security test results</title><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f1f5f9; color: #0f172a; font: 15px/1.5 "Segoe UI", Arial, sans-serif; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 22px 28px 30px; }
+.banner { background: #0b1220; color: #e2e8f0; padding: 12px 18px; border-radius: 10px; font-size: 13px; letter-spacing: .02em; }
+.banner b { color: #5eead4; }
+h1 { font-size: 24px; margin: 18px 0 4px; }
+.desc { color: #475569; margin: 0 0 14px; }
+h2 { font-size: 17px; margin: 22px 0 8px; }
+.src { font-size: 12.5px; color: #475569; background: #e2e8f0; border-radius: 6px; padding: 6px 10px; margin-bottom: 6px; font-family: Consolas, monospace; }
+.missing { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 10px 14px; border-radius: 8px; }
+pre { margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 12px 0; overflow: hidden; font: 13px/1.5 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; word-break: break-word; }
+pre .ln { display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: #64748b; user-select: none; }
+pre .row { display: block; padding: 0 14px 0 0; }
+pre.log .row { padding-left: 14px; }
+table { border-collapse: collapse; width: 100%; background: #fff; font-size: 13.5px; margin: 6px 0 10px; }
+th, td { border: 1px solid #cbd5e1; padding: 6px 9px; text-align: left; vertical-align: top; }
+th { background: #e2e8f0; }
+code { background: #e2e8f0; padding: 1px 5px; border-radius: 4px; font: 12.5px Consolas, monospace; }
+.md p, .md li { max-width: 1180px; }
+.svg { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; }
+.svg svg { width: 100%; height: auto; }
+.foot { margin-top: 18px; font-size: 12px; color: #64748b; }
+</style></head>
+<body><div class="wrap">
+<div class="banner"><b>Technical Evidence — Rendered Source Excerpts and Recorded Execution Logs</b><br>SecretShield v1.0.0 | TECH_14 | generated 2026-11-30T21:15:14+05:30 by scripts/build_tech_evidence.py</div>
+<h1>TECH_14 - Security test results</h1><p class="desc">Recorded output of <code>python -m pytest tests/test_security.py -v</code>.</p>
+<h2>Recorded security test output</h2><div class="src">evidence/test_results/pytest_security_latest.txt | 2,144 bytes | modified 2026-11-30T21:12:41+05:30 | sha256 73f9de901a83f3b2...</div><pre class="log"><span class="row">$ python -m pytest tests/test_security.py -v</span><span class="row"># executed 2026-11-30T21:12:41+05:30 | exit 0 | 0.9s</span><span class="row">&nbsp;</span><span class="row">============================= test session starts =============================</span><span class="row">platform win32 -- Python 3.11.7, pytest-8.4.2, pluggy-1.7.0 -- D:\SecretShield\.venv\Scripts\python.exe</span><span class="row">cachedir: .pytest_cache</span><span class="row">rootdir: D:\SecretShield</span><span class="row">configfile: pytest.ini</span><span class="row">plugins: anyio-4.16.0</span><span class="row">collecting ... collected 20 items</span><span class="row">&nbsp;</span><span class="row">tests/test_security.py::test_unsupported_extension_is_rejected PASSED    [  5%]</span><span class="row">tests/test_security.py::test_nonexistent_file_is_reported_safely PASSED  [ 10%]</span><span class="row">tests/test_security.py::test_directory_is_rejected PASSED                [ 15%]</span><span class="row">tests/test_security.py::test_oversized_file_is_rejected_before_reading PASSED [ 20%]</span><span class="row">tests/test_security.py::test_file_at_exact_limit_is_accepted PASSED      [ 25%]</span><span class="row">tests/test_security.py::test_oversized_pasted_text_is_rejected PASSED    [ 30%]</span><span class="row">tests/test_security.py::test_binary_file_is_rejected PASSED              [ 35%]</span><span class="row">tests/test_security.py::test_invalid_utf8_is_rejected PASSED             [ 40%]</span><span class="row">tests/test_security.py::test_malformed_content_does_not_crash PASSED     [ 45%]</span><span class="row">tests/test_security.py::test_unusual_filenames_are_sanitized PASSED      [ 50%]</span><span class="row">tests/test_security.py::test_scanned_code_is_never_executed PASSED       [ 55%]</span><span class="row">tests/test_security.py::test_scanning_does_not_modify_or_copy_files PASSED [ 60%]</span><span class="row">tests/test_security.py::test_scanner_makes_no_network_connections PASSED [ 65%]</span><span class="row">tests/test_security.py::test_findings_never_contain_raw_secrets PASSED   [ 70%]</span><span class="row">tests/test_security.py::test_error_messages_do_not_echo_content PASSED   [ 75%]</span><span class="row">tests/test_security.py::test_json_and_html_reports_contain_no_secrets PASSED [ 80%]</span><span class="row">tests/test_security.py::test_html_report_escapes_user_controlled_content PASSED [ 85%]</span><span class="row">tests/test_security.py::test_cli_output_contains_no_raw_secrets PASSED   [ 90%]</span><span class="row">tests/test_security.py::test_cli_refuses_to_overwrite_input PASSED       [ 95%]</span><span class="row">tests/test_security.py::test_engine_has_no_dangerous_calls PASSED        [100%]</span><span class="row">&nbsp;</span><span class="row">============================= 20 passed in 0.38s ==============================</span></pre>
+<div class="foot">This is a rendered technical evidence page produced from the files and recorded outputs named above. It is not an IDE or terminal screenshot.</div>
+</div></body></html>

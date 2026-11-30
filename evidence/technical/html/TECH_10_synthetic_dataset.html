@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>TECH_10 - Synthetic dataset</title><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f1f5f9; color: #0f172a; font: 15px/1.5 "Segoe UI", Arial, sans-serif; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 22px 28px 30px; }
+.banner { background: #0b1220; color: #e2e8f0; padding: 12px 18px; border-radius: 10px; font-size: 13px; letter-spacing: .02em; }
+.banner b { color: #5eead4; }
+h1 { font-size: 24px; margin: 18px 0 4px; }
+.desc { color: #475569; margin: 0 0 14px; }
+h2 { font-size: 17px; margin: 22px 0 8px; }
+.src { font-size: 12.5px; color: #475569; background: #e2e8f0; border-radius: 6px; padding: 6px 10px; margin-bottom: 6px; font-family: Consolas, monospace; }
+.missing { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 10px 14px; border-radius: 8px; }
+pre { margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 12px 0; overflow: hidden; font: 13px/1.5 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; word-break: break-word; }
+pre .ln { display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: #64748b; user-select: none; }
+pre .row { display: block; padding: 0 14px 0 0; }
+pre.log .row { padding-left: 14px; }
+table { border-collapse: collapse; width: 100%; background: #fff; font-size: 13.5px; margin: 6px 0 10px; }
+th, td { border: 1px solid #cbd5e1; padding: 6px 9px; text-align: left; vertical-align: top; }
+th { background: #e2e8f0; }
+code { background: #e2e8f0; padding: 1px 5px; border-radius: 4px; font: 12.5px Consolas, monospace; }
+.md p, .md li { max-width: 1180px; }
+.svg { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; }
+.svg svg { width: 100%; height: auto; }
+.foot { margin-top: 18px; font-size: 12px; color: #64748b; }
+</style></head>
+<body><div class="wrap">
+<div class="banner"><b>Technical Evidence — Rendered Source Excerpts and Recorded Execution Logs</b><br>SecretShield v1.0.0 | TECH_10 | generated 2026-11-30T21:15:14+05:30 by scripts/build_tech_evidence.py</div>
+<h1>TECH_10 - Synthetic dataset</h1><p class="desc">Synthetic samples and provisional ground-truth labels. All credentials are fake.</p>
+<h2>Samples and labels</h2><div class="src">samples/ground_truth.json | 9,472 bytes | modified 2026-11-30T19:01:12+05:30 | sha256 e51ac7029530cda9...</div><p>Ground-truth status: <b>PROVISIONAL - labels drafted by the AI assistant; they must be independently reviewed and confirmed by the student before the results are used in the report.</b>. Every credential in these files is synthetic and non-functional.</p><table><tr><th>Sample</th><th>Lines</th><th>Expected secrets</th><th>Secret lines</th><th>Labelled benign lines</th></tr><tr><td>vulnerable_sample.py</td><td>29</td><td>11</td><td>5, 6, 8, 9, 11, 12, 14, 15, 17, 24, 28</td><td>1</td></tr><tr><td>secure_sample.py</td><td>36</td><td>0</td><td>-</td><td>12</td></tr><tr><td>mixed_sample.py</td><td>41</td><td>6</td><td>15, 16, 25, 28, 36, 39</td><td>11</td></tr><tr><td>false_positive_sample.py</td><td>40</td><td>0</td><td>-</td><td>21</td></tr><tr><td>vulnerable_config.json</td><td>13</td><td>5</td><td>7, 9, 10, 11, 12</td><td>2</td></tr><tr><td>vulnerable_config.env</td><td>9</td><td>4</td><td>4, 5, 6, 7</td><td>1</td></tr></table><h2>samples/vulnerable_sample.py (synthetic, non-functional values)</h2><div class="src">samples/vulnerable_sample.py | 1,058 bytes | modified 2026-11-30T19:00:22+05:30 | sha256 6207222f9eec4584... | lines 1-29</div><pre><span class="row"><span class="ln">1</span># SecretShield synthetic test file - vulnerable_sample.py</span><span class="row"><span class="ln">2</span># WARNING: every credential below is FAKE and NON-FUNCTIONAL.</span><span class="row"><span class="ln">3</span># It exists only to test the scanner. Do not reuse these values anywhere.</span><span class="row"><span class="ln">4</span></span><span class="row"><span class="ln">5</span>DB_PASSWORD = &quot;DemoOnlyPassword123&quot;</span><span class="row"><span class="ln">6</span>ADMIN_PASSWORD = &quot;Fake-Admin-Pass-2026!&quot;</span><span class="row"><span class="ln">7</span></span><span class="row"><span class="ln">8</span>API_KEY = &quot;demo_nonfunctional_api_key_123&quot;</span><span class="row"><span class="ln">9</span>SECRET_KEY = &quot;fake-secret-key-for-testing-0001&quot;</span><span class="row"><span class="ln">10</span></span><span class="row"><span class="ln">11</span>AUTH_TOKEN = &quot;fake_auth_token_ABC123xyz789&quot;</span><span class="row"><span class="ln">12</span>REFRESH_TOKEN = &quot;demo-refresh-token-not-real-42&quot;</span><span class="row"><span class="ln">13</span></span><span class="row"><span class="ln">14</span>DATABASE_URL = &quot;postgresql://demo_user:demo_password_99@localhost:5432/demo_db&quot;</span><span class="row"><span class="ln">15</span>ANALYTICS_DB = &quot;mongodb://report_user:FakeMongoPass77@db.demo.invalid:27017/analytics&quot;</span><span class="row"><span class="ln">16</span></span><span class="row"><span class="ln">17</span>PRIVATE_KEY = &quot;&quot;&quot;-----BEGIN PRIVATE KEY-----</span><span class="row"><span class="ln">18</span>VGhpcyBpcyBhIGZha2UgcHJpdmF0ZSBrZXkgZm9yIFNlY3JldFNoaWVsZCB0ZXN0cw==</span><span class="row"><span class="ln">19</span>Tm90IGEgcmVhbCBrZXkuIERvIG5vdCB1c2Uu</span><span class="row"><span class="ln">20</span>-----END PRIVATE KEY-----&quot;&quot;&quot;</span><span class="row"><span class="ln">21</span></span><span class="row"><span class="ln">22</span></span><span class="row"><span class="ln">23</span>def connect_to_service():</span><span class="row"><span class="ln">24</span>    headers = {&quot;Authorization&quot;: &quot;Bearer demo_bearer_token_0123456789&quot;}</span><span class="row"><span class="ln">25</span>    return headers</span><span class="row"><span class="ln">26</span></span><span class="row"><span class="ln">27</span></span><span class="row"><span class="ln">28</span>def login(username, password=&quot;DefaultDemoPass1&quot;):</span><span class="row"><span class="ln">29</span>    return {&quot;user&quot;: username, &quot;password&quot;: password}</span></pre>
+<div class="foot">This is a rendered technical evidence page produced from the files and recorded outputs named above. It is not an IDE or terminal screenshot.</div>
+</div></body></html>

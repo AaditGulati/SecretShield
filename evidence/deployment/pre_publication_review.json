@@ -1,0 +1,1124 @@
+{
+  "executed_at": "2026-11-30T21:46:01+05:30",
+  "head_commit": "3bfb3f4935062dffa48b88e418a7e817de41acac",
+  "tracked_files": 218,
+  "tracked_bytes": 11434001,
+  "largest_files": [
+    {
+      "file": "evidence/contact_sheet_screenshots.png",
+      "bytes": 852794
+    },
+    {
+      "file": "evidence/technical/TECH_13_pytest_results.png",
+      "bytes": 415280
+    },
+    {
+      "file": "evidence/technical/TECH_19_threat_model.png",
+      "bytes": 364723
+    },
+    {
+      "file": "evidence/technical/TECH_07_input_security_controls.png",
+      "bytes": 308422
+    },
+    {
+      "file": "evidence/technical/TECH_01_environment_setup.png",
+      "bytes": 266086
+    },
+    {
+      "file": "evidence/screenshots/SS_28_final_application_overview.png",
+      "bytes": 259308
+    },
+    {
+      "file": "evidence/deployment/local_precheck/screenshots/DEP_01_public_overview.png",
+      "bytes": 248865
+    },
+    {
+      "file": "evidence/screenshots/SS_01_homepage.png",
+      "bytes": 246845
+    }
+  ],
+  "forbidden_files": [],
+  "gitleaks": {
+    "status": "executed",
+    "version": "8.30.1",
+    "commits_scanned": 1,
+    "findings": [
+      {
+        "file": "evidence/browser_tests/downloads/secretshield_report_vulnerable_sample_py.json",
+        "line": 210,
+        "rule": "private-key",
+        "commit": "3bfb3f4935",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/downloads/secretshield_report_vulnerable_sample_py.json",
+        "line": 210,
+        "rule": "private-key",
+        "commit": "3bfb3f4935",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/reports/secretshield_report_vulnerable_sample_py.json",
+        "line": 210,
+        "rule": "private-key",
+        "commit": "3bfb3f4935",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/technical/html/TECH_10_synthetic_dataset.html",
+        "line": 31,
+        "rule": "private-key",
+        "commit": "3bfb3f4935",
+        "classification": "Rendered excerpt of a synthetic sample or test file"
+      },
+      {
+        "file": "evidence/technical/html/TECH_10_synthetic_dataset.html",
+        "line": 31,
+        "rule": "private-key",
+        "commit": "3bfb3f4935",
+        "classification": "Rendered excerpt of a synthetic sample or test file"
+      },
+      {
+        "file": "samples/vulnerable_config.json",
+        "line": 12,
+        "rule": "private-key",
+        "commit": "3bfb3f4935",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "tests/test_remediation.py",
+        "line": 79,
+        "rule": "generic-api-key",
+        "commit": "3bfb3f4935",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_scanner.py",
+        "line": 15,
+        "rule": "generic-api-key",
+        "commit": "3bfb3f4935",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "samples/vulnerable_sample.py",
+        "line": 17,
+        "rule": "private-key",
+        "commit": "3bfb3f4935",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/vulnerable_sample.py",
+        "line": 17,
+        "rule": "private-key",
+        "commit": "3bfb3f4935",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "tests/test_rules.py",
+        "line": 53,
+        "rule": "generic-api-key",
+        "commit": "3bfb3f4935",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_rules.py",
+        "line": 18,
+        "rule": "private-key",
+        "commit": "3bfb3f4935",
+        "classification": "Synthetic test fixture"
+      }
+    ]
+  },
+  "detect_secrets": {
+    "status": "executed",
+    "version": "1.5.0",
+    "scope": "git-tracked files (detect-secrets default)",
+    "findings": [
+      {
+        "file": "app.py",
+        "line": 783,
+        "rule": "Basic Auth Credentials",
+        "classification": "Rule/pattern description or example in documentation"
+      },
+      {
+        "file": "docs/COMPARATIVE_ANALYSIS.md",
+        "line": 19,
+        "rule": "Secret Keyword",
+        "classification": "Rule/pattern description or example in documentation"
+      },
+      {
+        "file": "docs/COMPARATIVE_ANALYSIS.md",
+        "line": 57,
+        "rule": "Secret Keyword",
+        "classification": "Rule/pattern description or example in documentation"
+      },
+      {
+        "file": "docs/COMPARATIVE_ANALYSIS.md",
+        "line": 58,
+        "rule": "Private Key",
+        "classification": "Rule/pattern description or example in documentation"
+      },
+      {
+        "file": "docs/DEVELOPMENT_LOG.md",
+        "line": 146,
+        "rule": "Private Key",
+        "classification": "Rule/pattern description or example in documentation"
+      },
+      {
+        "file": "docs/METHODOLOGY.md",
+        "line": 24,
+        "rule": "Basic Auth Credentials",
+        "classification": "Rule/pattern description or example in documentation"
+      },
+      {
+        "file": "docs/METHODOLOGY.md",
+        "line": 70,
+        "rule": "Secret Keyword",
+        "classification": "Rule/pattern description or example in documentation"
+      },
+      {
+        "file": "evidence/browser_tests/downloads/secretshield_report_vulnerable_sample_py.html",
+        "line": 25,
+        "rule": "Private Key",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/browser_tests/downloads/secretshield_report_vulnerable_sample_py.json",
+        "line": 172,
+        "rule": "Secret Keyword",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/browser_tests/downloads/secretshield_report_vulnerable_sample_py.json",
+        "line": 191,
+        "rule": "Secret Keyword",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/browser_tests/downloads/secretshield_report_vulnerable_sample_py.json",
+        "line": 210,
+        "rule": "Private Key",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/deployment_test_results.json",
+        "line": 155,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/deployment_test_results.json",
+        "line": 166,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/deployment_test_results.json",
+        "line": 177,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/deployment_test_results.json",
+        "line": 188,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/deployment_test_results.json",
+        "line": 199,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/deployment_test_results.json",
+        "line": 210,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/deployment_test_results.json",
+        "line": 221,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/deployment_test_results.json",
+        "line": 232,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/deployment_test_results.json",
+        "line": 243,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/deployment_test_results.json",
+        "line": 254,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/deployment_test_results.json",
+        "line": 265,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/deployment_test_results.json",
+        "line": 276,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/downloads/secretshield_report_vulnerable_sample_py.html",
+        "line": 25,
+        "rule": "Private Key",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/downloads/secretshield_report_vulnerable_sample_py.json",
+        "line": 172,
+        "rule": "Secret Keyword",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/downloads/secretshield_report_vulnerable_sample_py.json",
+        "line": 191,
+        "rule": "Secret Keyword",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/downloads/secretshield_report_vulnerable_sample_py.json",
+        "line": 210,
+        "rule": "Private Key",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/screenshots/deployment_screenshots_manifest.json",
+        "line": 10,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/screenshots/deployment_screenshots_manifest.json",
+        "line": 21,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/screenshots/deployment_screenshots_manifest.json",
+        "line": 32,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/screenshots/deployment_screenshots_manifest.json",
+        "line": 43,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/screenshots/deployment_screenshots_manifest.json",
+        "line": 54,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/screenshots/deployment_screenshots_manifest.json",
+        "line": 65,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/screenshots/deployment_screenshots_manifest.json",
+        "line": 76,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/screenshots/deployment_screenshots_manifest.json",
+        "line": 87,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/screenshots/deployment_screenshots_manifest.json",
+        "line": 98,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/screenshots/deployment_screenshots_manifest.json",
+        "line": 109,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/screenshots/deployment_screenshots_manifest.json",
+        "line": 120,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/local_precheck/screenshots/deployment_screenshots_manifest.json",
+        "line": 131,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/reports/secretshield_report_vulnerable_sample_py.html",
+        "line": 25,
+        "rule": "Private Key",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/reports/secretshield_report_vulnerable_sample_py.json",
+        "line": 172,
+        "rule": "Secret Keyword",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/reports/secretshield_report_vulnerable_sample_py.json",
+        "line": 191,
+        "rule": "Secret Keyword",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/reports/secretshield_report_vulnerable_sample_py.json",
+        "line": 210,
+        "rule": "Private Key",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/scan_results/cli_false_positive_sample_py.txt",
+        "line": 17,
+        "rule": "Private Key",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/scan_results/cli_vulnerable_config_json.txt",
+        "line": 45,
+        "rule": "Private Key",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/scan_results/cli_vulnerable_sample_py.txt",
+        "line": 74,
+        "rule": "Private Key",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/scan_results/false_positive_sample_py_scan.json",
+        "line": 50,
+        "rule": "Private Key",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/scan_results/mixed_sample_py_scan.json",
+        "line": 151,
+        "rule": "Secret Keyword",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/scan_results/vulnerable_config_env_scan.json",
+        "line": 113,
+        "rule": "Secret Keyword",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/scan_results/vulnerable_config_json_scan.json",
+        "line": 115,
+        "rule": "Secret Keyword",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/scan_results/vulnerable_config_json_scan.json",
+        "line": 134,
+        "rule": "Private Key",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/scan_results/vulnerable_sample_py_scan.json",
+        "line": 172,
+        "rule": "Secret Keyword",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/scan_results/vulnerable_sample_py_scan.json",
+        "line": 191,
+        "rule": "Secret Keyword",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/scan_results/vulnerable_sample_py_scan.json",
+        "line": 210,
+        "rule": "Private Key",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 12,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 25,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 38,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 51,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 64,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 77,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 90,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 103,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 116,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 129,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 142,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 155,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 168,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 181,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 194,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 207,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 220,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 233,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 246,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 259,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 272,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 285,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 298,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 311,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 324,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 337,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 350,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/screenshots/screenshots_manifest.json",
+        "line": 363,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/html/TECH_10_synthetic_dataset.html",
+        "line": 31,
+        "rule": "Private Key",
+        "classification": "Rendered excerpt of a synthetic sample or test file"
+      },
+      {
+        "file": "evidence/technical/html/TECH_10_synthetic_dataset.html",
+        "line": 31,
+        "rule": "Basic Auth Credentials",
+        "classification": "Rendered excerpt of a synthetic sample or test file"
+      },
+      {
+        "file": "evidence/technical/html/TECH_10_synthetic_dataset.html",
+        "line": 31,
+        "rule": "Basic Auth Credentials",
+        "classification": "Rendered excerpt of a synthetic sample or test file"
+      },
+      {
+        "file": "evidence/technical/html/TECH_11_cli_vulnerable_scan.html",
+        "line": 31,
+        "rule": "Private Key",
+        "classification": "Rendered excerpt of a synthetic sample or test file"
+      },
+      {
+        "file": "evidence/technical/html/TECH_12_cli_secure_scan.html",
+        "line": 31,
+        "rule": "Private Key",
+        "classification": "Rendered excerpt of a synthetic sample or test file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 12,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 26,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 40,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 54,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 68,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 82,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 96,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 110,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 124,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 138,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 152,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 166,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 180,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 194,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 208,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 222,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 236,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 250,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 264,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 278,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/technical/technical_manifest.json",
+        "line": 292,
+        "rule": "Hex High Entropy String",
+        "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "samples/false_positive_sample.py",
+        "line": 15,
+        "rule": "Secret Keyword",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/false_positive_sample.py",
+        "line": 16,
+        "rule": "Secret Keyword",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/false_positive_sample.py",
+        "line": 19,
+        "rule": "Secret Keyword",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/false_positive_sample.py",
+        "line": 30,
+        "rule": "Private Key",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/false_positive_sample.py",
+        "line": 39,
+        "rule": "Secret Keyword",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/false_positive_sample.py",
+        "line": 40,
+        "rule": "Secret Keyword",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/ground_truth.json",
+        "line": 8,
+        "rule": "Secret Keyword",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/mixed_sample.py",
+        "line": 15,
+        "rule": "Secret Keyword",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/mixed_sample.py",
+        "line": 16,
+        "rule": "Secret Keyword",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/mixed_sample.py",
+        "line": 25,
+        "rule": "Secret Keyword",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/mixed_sample.py",
+        "line": 33,
+        "rule": "Secret Keyword",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/mixed_sample.py",
+        "line": 39,
+        "rule": "Basic Auth Credentials",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/vulnerable_config.env",
+        "line": 4,
+        "rule": "Secret Keyword",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/vulnerable_config.env",
+        "line": 5,
+        "rule": "Secret Keyword",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/vulnerable_config.json",
+        "line": 7,
+        "rule": "Secret Keyword",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/vulnerable_config.json",
+        "line": 9,
+        "rule": "Secret Keyword",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/vulnerable_config.json",
+        "line": 11,
+        "rule": "Basic Auth Credentials",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/vulnerable_config.json",
+        "line": 12,
+        "rule": "Private Key",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/vulnerable_sample.py",
+        "line": 5,
+        "rule": "Secret Keyword",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/vulnerable_sample.py",
+        "line": 6,
+        "rule": "Secret Keyword",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/vulnerable_sample.py",
+        "line": 8,
+        "rule": "Secret Keyword",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/vulnerable_sample.py",
+        "line": 9,
+        "rule": "Secret Keyword",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/vulnerable_sample.py",
+        "line": 14,
+        "rule": "Basic Auth Credentials",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/vulnerable_sample.py",
+        "line": 15,
+        "rule": "Basic Auth Credentials",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/vulnerable_sample.py",
+        "line": 17,
+        "rule": "Private Key",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/vulnerable_sample.py",
+        "line": 28,
+        "rule": "Secret Keyword",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 23,
+        "rule": "Base64 High Entropy String",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 24,
+        "rule": "Base64 High Entropy String",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_deployment.py",
+        "line": 45,
+        "rule": "Secret Keyword",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_remediation.py",
+        "line": 24,
+        "rule": "Secret Keyword",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_remediation.py",
+        "line": 32,
+        "rule": "Secret Keyword",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_remediation.py",
+        "line": 44,
+        "rule": "Secret Keyword",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_rules.py",
+        "line": 15,
+        "rule": "Secret Keyword",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_rules.py",
+        "line": 16,
+        "rule": "Secret Keyword",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_rules.py",
+        "line": 18,
+        "rule": "Private Key",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_rules.py",
+        "line": 19,
+        "rule": "Basic Auth Credentials",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_scanner.py",
+        "line": 15,
+        "rule": "Secret Keyword",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_scanner.py",
+        "line": 38,
+        "rule": "Secret Keyword",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_scanner.py",
+        "line": 38,
+        "rule": "Basic Auth Credentials",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_scanner.py",
+        "line": 63,
+        "rule": "Secret Keyword",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_security.py",
+        "line": 71,
+        "rule": "Secret Keyword",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_security.py",
+        "line": 90,
+        "rule": "Secret Keyword",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_security.py",
+        "line": 101,
+        "rule": "Secret Keyword",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_security.py",
+        "line": 129,
+        "rule": "Secret Keyword",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_security.py",
+        "line": 165,
+        "rule": "Secret Keyword",
+        "classification": "Synthetic test fixture"
+      }
+    ]
+  },
+  "personal_information_hits": [
+    {
+      "file": "evidence/deployment/linux/wsl_ubuntu_pytest_output.txt",
+      "line": 39,
+      "pattern": "Non-loopback IPv4 address",
+      "classification": "Synthetic private-range test address (tests/test_deployment.py parameter)"
+    },
+    {
+      "file": "evidence/deployment/linux/wsl_ubuntu_pytest_output.txt",
+      "line": 40,
+      "pattern": "Non-loopback IPv4 address",
+      "classification": "Synthetic private-range test address (tests/test_deployment.py parameter)"
+    },
+    {
+      "file": "evidence/logs/run_all_checks/pytest.txt",
+      "line": 28,
+      "pattern": "Non-loopback IPv4 address",
+      "classification": "Synthetic private-range test address (tests/test_deployment.py parameter)"
+    },
+    {
+      "file": "evidence/logs/run_all_checks/pytest.txt",
+      "line": 29,
+      "pattern": "Non-loopback IPv4 address",
+      "classification": "Synthetic private-range test address (tests/test_deployment.py parameter)"
+    },
+    {
+      "file": "evidence/technical/html/TECH_13_pytest_results.html",
+      "line": 31,
+      "pattern": "Non-loopback IPv4 address",
+      "classification": "Synthetic private-range test address (tests/test_deployment.py parameter)"
+    },
+    {
+      "file": "evidence/technical/html/TECH_13_pytest_results.html",
+      "line": 31,
+      "pattern": "Non-loopback IPv4 address",
+      "classification": "Synthetic private-range test address (tests/test_deployment.py parameter)"
+    },
+    {
+      "file": "evidence/test_results/pytest_latest.txt",
+      "line": 28,
+      "pattern": "Non-loopback IPv4 address",
+      "classification": "Synthetic private-range test address (tests/test_deployment.py parameter)"
+    },
+    {
+      "file": "evidence/test_results/pytest_latest.txt",
+      "line": 29,
+      "pattern": "Non-loopback IPv4 address",
+      "classification": "Synthetic private-range test address (tests/test_deployment.py parameter)"
+    },
+    {
+      "file": "tests/test_deployment.py",
+      "line": 36,
+      "pattern": "Non-loopback IPv4 address",
+      "classification": "Synthetic private-range test address (tests/test_deployment.py parameter)"
+    },
+    {
+      "file": "tests/test_deployment.py",
+      "line": 36,
+      "pattern": "Non-loopback IPv4 address",
+      "classification": "Synthetic private-range test address (tests/test_deployment.py parameter)"
+    }
+  ],
+  "commit_authors": [
+    "AaditGulati <187272634+AaditGulati@users.noreply.github.com>"
+  ],
+  "unclassified_count": 0,
+  "overall": "PASSED"
+}

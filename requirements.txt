@@ -1,0 +1,8 @@
+# SecretShield runtime dependencies (this is the only file Streamlit Community
+# Cloud installs; test and evaluation tools live in requirements-dev.txt).
+# The detection engine (scanner.py, rules.py, models.py, utils.py,
+# remediation.py, reporting.py) uses only the Python standard library.
+# Streamlit is needed only for the graphical interface (app.py). It is pinned
+# to the version all recorded tests ran against; the app uses container/expander
+# keys, file_uploader(max_upload_size=...) and download_button(on_click="ignore").
+streamlit==1.67.0

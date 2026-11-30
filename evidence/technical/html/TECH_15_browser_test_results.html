@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>TECH_15 - Browser test results (Playwright)</title><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f1f5f9; color: #0f172a; font: 15px/1.5 "Segoe UI", Arial, sans-serif; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 22px 28px 30px; }
+.banner { background: #0b1220; color: #e2e8f0; padding: 12px 18px; border-radius: 10px; font-size: 13px; letter-spacing: .02em; }
+.banner b { color: #5eead4; }
+h1 { font-size: 24px; margin: 18px 0 4px; }
+.desc { color: #475569; margin: 0 0 14px; }
+h2 { font-size: 17px; margin: 22px 0 8px; }
+.src { font-size: 12.5px; color: #475569; background: #e2e8f0; border-radius: 6px; padding: 6px 10px; margin-bottom: 6px; font-family: Consolas, monospace; }
+.missing { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 10px 14px; border-radius: 8px; }
+pre { margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 12px 0; overflow: hidden; font: 13px/1.5 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; word-break: break-word; }
+pre .ln { display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: #64748b; user-select: none; }
+pre .row { display: block; padding: 0 14px 0 0; }
+pre.log .row { padding-left: 14px; }
+table { border-collapse: collapse; width: 100%; background: #fff; font-size: 13.5px; margin: 6px 0 10px; }
+th, td { border: 1px solid #cbd5e1; padding: 6px 9px; text-align: left; vertical-align: top; }
+th { background: #e2e8f0; }
+code { background: #e2e8f0; padding: 1px 5px; border-radius: 4px; font: 12.5px Consolas, monospace; }
+.md p, .md li { max-width: 1180px; }
+.svg { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; }
+.svg svg { width: 100%; height: auto; }
+.foot { margin-top: 18px; font-size: 12px; color: #64748b; }
+</style></head>
+<body><div class="wrap">
+<div class="banner"><b>Technical Evidence — Rendered Source Excerpts and Recorded Execution Logs</b><br>SecretShield v1.0.0 | TECH_15 | generated 2026-11-30T21:15:14+05:30 by scripts/build_tech_evidence.py</div>
+<h1>TECH_15 - Browser test results (Playwright)</h1><p class="desc">25-step end-to-end journey against the real application on 127.0.0.1.</p>
+<h2>Recorded browser test results</h2><div class="src">evidence/browser_tests/browser_test_results.md | 2,542 bytes | modified 2026-11-30T21:13:16+05:30 | sha256 f2e3ebf3947cdbe5...</div><div class="md"><h2>Browser Test Results (actual execution)</h2><ul><li>Executed: 2026-11-30T21:13:16+05:30</li><li>Application URL: http://127.0.0.1:8502</li><li>Browser: Chromium (Playwright), viewport 1440x1000</li><li>Steps: 25 | Passed: 25 | Failed: 0</li><li>Browser console / page errors: 0</li></ul><table><tr><th>#</th><th>Step</th><th>Status</th><th>Detail</th><th>Seconds</th></tr><tr><td>1</td><td>Open the application homepage</td><td>PASSED</td><td>opened http://127.0.0.1:8502</td><td>2.13</td></tr><tr><td>2</td><td>Navigate to the source-code scanner</td><td>PASSED</td><td></td><td>0.79</td></tr><tr><td>3</td><td>Load the synthetic vulnerable sample</td><td>PASSED</td><td>29 lines loaded</td><td>1.27</td></tr><tr><td>4</td><td>Execute the scan</td><td>PASSED</td><td></td><td>0.71</td></tr><tr><td>5</td><td>Confirm findings are rendered</td><td>PASSED</td><td>11 findings rendered</td><td>1.47</td></tr><tr><td>6</td><td>Verify finding counts match the backend result</td><td>PASSED</td><td>UI metrics match backend: {&#x27;Total findings&#x27;: &#x27;11&#x27;, &#x27;High severity&#x27;: &#x27;7&#x27;, &#x27;Medium severity&#x27;: &#x27;4&#x27;, &#x27;Low severity&#x27;: &#x27;0&#x27;}</td><td>0.04</td></tr><tr><td>7</td><td>Open finding details</td><td>PASSED</td><td></td><td>0.83</td></tr><tr><td>8</td><td>Check masked credentials</td><td>PASSED</td><td>masks shown; 0 of 12 known synthetic values visible</td><td>0.01</td></tr><tr><td>9</td><td>Apply a severity filter</td><td>PASSED</td><td>HIGH filter shows 7 rows</td><td>0.71</td></tr><tr><td>10</td><td>Open remediation guidance</td><td>PASSED</td><td></td><td>1.44</td></tr><tr><td>11</td><td>Navigate to the corrected-code workspace</td><td>PASSED</td><td>original view masked</td><td>0.02</td></tr><tr><td>12</td><td>Apply suggested corrected code</td><td>PASSED</td><td>automatic replacements applied in workspace</td><td>0.74</td></tr><tr><td>13</td><td>Execute the verification rescan</td><td>PASSED</td><td></td><td>0.75</td></tr><tr><td>14</td><td>Confirm actual before-and-after values</td><td>PASSED</td><td>before/after/resolved = 11/3/8</td><td>0.02</td></tr><tr><td>15</td><td>Verify remaining findings are displayed</td><td>PASSED</td><td>3 remaining shown after auto-fix; 0 after secure reference</td><td>1.44</td></tr><tr><td>16</td><td>Open the security report</td><td>PASSED</td><td></td><td>0.75</td></tr><tr><td>17</td><td>Download the sanitized JSON report</td><td>PASSED</td><td>saved secretshield_report_vulnerable_sample_py.json and secretshield_report_vulnerable_sample_py.html</td><td>0.66</td></tr><tr><td>18</td><td>Validate the downloaded report</td><td>PASSED</td><td>valid JSON; 11 findings; verification after=0</td><td>0.01</td></tr><tr><td>19</td><td>Verify raw synthetic credentials are absent from the report</td><td>PASSED</td><td>0 of 12 known synthetic values in JSON/HTML</td><td>0.01</td></tr><tr><td>20</td><td>Test secure source code</td><td>PASSED</td><td></td><td>2.15</td></tr><tr><td>21</td><td>Test empty input</td><td>PASSED</td><td></td><td>1.45</td></tr><tr><td>22</td><td>Test unsupported file type and oversized input</td><td>PASSED</td><td>&#x27;.exe&#x27; rejected; 1,200,000-byte file rejected</td><td>3.53</td></tr><tr><td>23</td><td>Test clear-session functionality</td><td>PASSED</td><td></td><td>0.73</td></tr><tr><td>24</td><td>Open the methodology page</td><td>PASSED</td><td></td><td>0.74</td></tr><tr><td>25</td><td>Confirm the application remains functional throughout</td><td>PASSED</td><td>all pages reachable; 0 console errors</td><td>3.67</td></tr></table></div>
+<div class="foot">This is a rendered technical evidence page produced from the files and recorded outputs named above. It is not an IDE or terminal screenshot.</div>
+</div></body></html>

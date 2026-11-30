@@ -1,0 +1,30 @@
+$ python scripts/browser_test.py --url http://127.0.0.1:8502
+# executed 2026-11-30T21:13:17+05:30 | exit 0 | 27.6s
+
+[PASSED] 01 Open the application homepage - opened http://127.0.0.1:8502
+[PASSED] 02 Navigate to the source-code scanner 
+[PASSED] 03 Load the synthetic vulnerable sample - 29 lines loaded
+[PASSED] 04 Execute the scan 
+[PASSED] 05 Confirm findings are rendered - 11 findings rendered
+[PASSED] 06 Verify finding counts match the backend result - UI metrics match backend: {'Total findings': '11', 'High severity': '7', 'Medium severity': '4', 'Low severity': '0'}
+[PASSED] 07 Open finding details 
+[PASSED] 08 Check masked credentials - masks shown; 0 of 12 known synthetic values visible
+[PASSED] 09 Apply a severity filter - HIGH filter shows 7 rows
+[PASSED] 10 Open remediation guidance 
+[PASSED] 11 Navigate to the corrected-code workspace - original view masked
+[PASSED] 12 Apply suggested corrected code - automatic replacements applied in workspace
+[PASSED] 13 Execute the verification rescan 
+[PASSED] 14 Confirm actual before-and-after values - before/after/resolved = 11/3/8
+[PASSED] 15 Verify remaining findings are displayed - 3 remaining shown after auto-fix; 0 after secure reference
+[PASSED] 16 Open the security report 
+[PASSED] 17 Download the sanitized JSON report - saved secretshield_report_vulnerable_sample_py.json and secretshield_report_vulnerable_sample_py.html
+[PASSED] 18 Validate the downloaded report - valid JSON; 11 findings; verification after=0
+[PASSED] 19 Verify raw synthetic credentials are absent from the report - 0 of 12 known synthetic values in JSON/HTML
+[PASSED] 20 Test secure source code 
+[PASSED] 21 Test empty input 
+[PASSED] 22 Test unsupported file type and oversized input - '.exe' rejected; 1,200,000-byte file rejected
+[PASSED] 23 Test clear-session functionality 
+[PASSED] 24 Open the methodology page 
+[PASSED] 25 Confirm the application remains functional throughout - all pages reachable; 0 console errors
+
+Browser test: 25/25 steps passed

@@ -1,0 +1,217 @@
+{
+  "generated_at": "2026-11-30T21:15:14+05:30",
+  "dataset": "SecretShield synthetic samples (samples/*.py, *.json, *.env) with PROVISIONAL ground truth",
+  "caveat": "Limited synthetic dataset written alongside the rules; results are not evidence of production-grade accuracy.",
+  "all_findings": {
+    "filter": "all findings",
+    "per_sample": {
+      "vulnerable_sample.py": {
+        "expected": 11,
+        "reported": 11,
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "labelled_negatives": 1,
+        "labelled_negatives_flagged": 0
+      },
+      "secure_sample.py": {
+        "expected": 0,
+        "reported": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "labelled_negatives": 12,
+        "labelled_negatives_flagged": 0
+      },
+      "mixed_sample.py": {
+        "expected": 6,
+        "reported": 6,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "labelled_negatives": 11,
+        "labelled_negatives_flagged": 0
+      },
+      "false_positive_sample.py": {
+        "expected": 0,
+        "reported": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "fp_items": [
+          "line 30 SS004"
+        ],
+        "fn_items": [],
+        "labelled_negatives": 21,
+        "labelled_negatives_flagged": 1
+      },
+      "vulnerable_config.json": {
+        "expected": 5,
+        "reported": 5,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "labelled_negatives": 2,
+        "labelled_negatives_flagged": 0
+      },
+      "vulnerable_config.env": {
+        "expected": 4,
+        "reported": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "labelled_negatives": 1,
+        "labelled_negatives_flagged": 0
+      }
+    },
+    "tp": 26,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.963,
+    "recall": 1.0,
+    "f1": 0.9812,
+    "labelled_negative_lines": 48,
+    "labelled_negative_lines_flagged": 1,
+    "labelled_negative_lines_correctly_ignored": 47
+  },
+  "medium_or_high_confidence": {
+    "filter": "confidence >= MEDIUM",
+    "per_sample": {
+      "vulnerable_sample.py": {
+        "expected": 11,
+        "reported": 11,
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "labelled_negatives": 1,
+        "labelled_negatives_flagged": 0
+      },
+      "secure_sample.py": {
+        "expected": 0,
+        "reported": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "labelled_negatives": 12,
+        "labelled_negatives_flagged": 0
+      },
+      "mixed_sample.py": {
+        "expected": 6,
+        "reported": 5,
+        "tp": 5,
+        "fp": 0,
+        "fn": 1,
+        "fp_items": [],
+        "fn_items": [
+          "line 25 SS001"
+        ],
+        "labelled_negatives": 11,
+        "labelled_negatives_flagged": 0
+      },
+      "false_positive_sample.py": {
+        "expected": 0,
+        "reported": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "fp_items": [
+          "line 30 SS004"
+        ],
+        "fn_items": [],
+        "labelled_negatives": 21,
+        "labelled_negatives_flagged": 1
+      },
+      "vulnerable_config.json": {
+        "expected": 5,
+        "reported": 5,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "labelled_negatives": 2,
+        "labelled_negatives_flagged": 0
+      },
+      "vulnerable_config.env": {
+        "expected": 4,
+        "reported": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "labelled_negatives": 1,
+        "labelled_negatives_flagged": 0
+      }
+    },
+    "tp": 25,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.9615,
+    "recall": 0.9615,
+    "f1": 0.9615,
+    "labelled_negative_lines": 48,
+    "labelled_negative_lines_flagged": 1,
+    "labelled_negative_lines_correctly_ignored": 47
+  },
+  "before_after": {
+    "manual_secure_rewrite": {
+      "before_total": 11,
+      "after_total": 0,
+      "resolved_count": 11,
+      "remaining_count": 0,
+      "new_count": 0,
+      "reduction_percent": 100.0,
+      "before_risk_score": 100,
+      "after_risk_score": 0
+    },
+    "automatic_replacements_only": {
+      "before_total": 11,
+      "after_total": 3,
+      "resolved_count": 8,
+      "remaining_count": 3,
+      "new_count": 0,
+      "reduction_percent": 72.7,
+      "before_risk_score": 100,
+      "after_risk_score": 60,
+      "replacements_applied": 8,
+      "manual_changes_needed": 3,
+      "remaining_rules": [
+        "SS001",
+        "SS003",
+        "SS004"
+      ]
+    }
+  },
+  "tests": {
+    "pytest": {
+      "source": "evidence/test_results/pytest_latest.txt",
+      "summary_line": "129 passed",
+      "passed": 129,
+      "failed": 0,
+      "errors": 0,
+      "total": 129
+    },
+    "browser": {
+      "source": "evidence/browser_tests/browser_test_results.json",
+      "executed_at": "2026-11-30T21:13:16+05:30",
+      "total": 25,
+      "passed": 25,
+      "failed": 0
+    }
+  }
+}

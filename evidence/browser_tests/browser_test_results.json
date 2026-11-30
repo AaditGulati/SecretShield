@@ -1,0 +1,190 @@
+{
+  "executed_at": "2026-11-30T21:13:16+05:30",
+  "url": "http://127.0.0.1:8502",
+  "browser": "Chromium (Playwright)",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "total": 25,
+  "passed": 25,
+  "failed": 0,
+  "console_errors": [],
+  "steps": [
+    {
+      "step": 1,
+      "name": "Open the application homepage",
+      "status": "PASSED",
+      "detail": "opened http://127.0.0.1:8502",
+      "seconds": 2.13
+    },
+    {
+      "step": 2,
+      "name": "Navigate to the source-code scanner",
+      "status": "PASSED",
+      "detail": "",
+      "seconds": 0.79
+    },
+    {
+      "step": 3,
+      "name": "Load the synthetic vulnerable sample",
+      "status": "PASSED",
+      "detail": "29 lines loaded",
+      "seconds": 1.27
+    },
+    {
+      "step": 4,
+      "name": "Execute the scan",
+      "status": "PASSED",
+      "detail": "",
+      "seconds": 0.71
+    },
+    {
+      "step": 5,
+      "name": "Confirm findings are rendered",
+      "status": "PASSED",
+      "detail": "11 findings rendered",
+      "seconds": 1.47
+    },
+    {
+      "step": 6,
+      "name": "Verify finding counts match the backend result",
+      "status": "PASSED",
+      "detail": "UI metrics match backend: {'Total findings': '11', 'High severity': '7', 'Medium severity': '4', 'Low severity': '0'}",
+      "seconds": 0.04
+    },
+    {
+      "step": 7,
+      "name": "Open finding details",
+      "status": "PASSED",
+      "detail": "",
+      "seconds": 0.83
+    },
+    {
+      "step": 8,
+      "name": "Check masked credentials",
+      "status": "PASSED",
+      "detail": "masks shown; 0 of 12 known synthetic values visible",
+      "seconds": 0.01
+    },
+    {
+      "step": 9,
+      "name": "Apply a severity filter",
+      "status": "PASSED",
+      "detail": "HIGH filter shows 7 rows",
+      "seconds": 0.71
+    },
+    {
+      "step": 10,
+      "name": "Open remediation guidance",
+      "status": "PASSED",
+      "detail": "",
+      "seconds": 1.44
+    },
+    {
+      "step": 11,
+      "name": "Navigate to the corrected-code workspace",
+      "status": "PASSED",
+      "detail": "original view masked",
+      "seconds": 0.02
+    },
+    {
+      "step": 12,
+      "name": "Apply suggested corrected code",
+      "status": "PASSED",
+      "detail": "automatic replacements applied in workspace",
+      "seconds": 0.74
+    },
+    {
+      "step": 13,
+      "name": "Execute the verification rescan",
+      "status": "PASSED",
+      "detail": "",
+      "seconds": 0.75
+    },
+    {
+      "step": 14,
+      "name": "Confirm actual before-and-after values",
+      "status": "PASSED",
+      "detail": "before/after/resolved = 11/3/8",
+      "seconds": 0.02
+    },
+    {
+      "step": 15,
+      "name": "Verify remaining findings are displayed",
+      "status": "PASSED",
+      "detail": "3 remaining shown after auto-fix; 0 after secure reference",
+      "seconds": 1.44
+    },
+    {
+      "step": 16,
+      "name": "Open the security report",
+      "status": "PASSED",
+      "detail": "",
+      "seconds": 0.75
+    },
+    {
+      "step": 17,
+      "name": "Download the sanitized JSON report",
+      "status": "PASSED",
+      "detail": "saved secretshield_report_vulnerable_sample_py.json and secretshield_report_vulnerable_sample_py.html",
+      "seconds": 0.66
+    },
+    {
+      "step": 18,
+      "name": "Validate the downloaded report",
+      "status": "PASSED",
+      "detail": "valid JSON; 11 findings; verification after=0",
+      "seconds": 0.01
+    },
+    {
+      "step": 19,
+      "name": "Verify raw synthetic credentials are absent from the report",
+      "status": "PASSED",
+      "detail": "0 of 12 known synthetic values in JSON/HTML",
+      "seconds": 0.01
+    },
+    {
+      "step": 20,
+      "name": "Test secure source code",
+      "status": "PASSED",
+      "detail": "",
+      "seconds": 2.15
+    },
+    {
+      "step": 21,
+      "name": "Test empty input",
+      "status": "PASSED",
+      "detail": "",
+      "seconds": 1.45
+    },
+    {
+      "step": 22,
+      "name": "Test unsupported file type and oversized input",
+      "status": "PASSED",
+      "detail": "'.exe' rejected; 1,200,000-byte file rejected",
+      "seconds": 3.53
+    },
+    {
+      "step": 23,
+      "name": "Test clear-session functionality",
+      "status": "PASSED",
+      "detail": "",
+      "seconds": 0.73
+    },
+    {
+      "step": 24,
+      "name": "Open the methodology page",
+      "status": "PASSED",
+      "detail": "",
+      "seconds": 0.74
+    },
+    {
+      "step": 25,
+      "name": "Confirm the application remains functional throughout",
+      "status": "PASSED",
+      "detail": "all pages reachable; 0 console errors",
+      "seconds": 3.67
+    }
+  ]
+}

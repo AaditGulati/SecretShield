@@ -1,0 +1,38 @@
+# SecretShield Streamlit configuration (security-relevant settings commented)
+#
+# Local use: start with  python -m streamlit run app.py --server.address 127.0.0.1
+# so the server is reachable from this computer only. server.address is not set
+# here because the same file is read by Streamlit Community Cloud, where the
+# app must listen on the platform's network interface. As a second layer,
+# app.py only offers paste/upload to loopback clients (deployment.py); any
+# other client gets the synthetic-sample-only public demo mode.
+#
+# Community Cloud overrides some values below (it forces usage statistics on,
+# XSRF protection off, error details off). The public demo mode accepts no
+# visitor input, which is why those overrides are acceptable there.
+
+[server]
+port = 8501
+headless = true
+# Streamlit's own hard upload cap (MB). SecretShield applies a stricter
+# 1 MB limit in code so users get a clear validation message.
+maxUploadSize = 2
+enableXsrfProtection = true
+runOnSave = false
+
+[browser]
+# Disable usage telemetry (local runs).
+gatherUsageStats = false
+
+[client]
+# Show only exception types in the browser; details go to the local console.
+showErrorDetails = "type"
+toolbarMode = "minimal"
+
+[theme]
+base = "dark"
+primaryColor = "#14b8a6"
+backgroundColor = "#0b1220"
+secondaryBackgroundColor = "#121b2d"
+textColor = "#e2e8f0"
+font = "sans serif"

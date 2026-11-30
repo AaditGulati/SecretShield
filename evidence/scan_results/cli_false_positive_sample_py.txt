@@ -1,0 +1,32 @@
+# Command: python cli.py scan samples/false_positive_sample.py --output evidence/scan_results/false_positive_sample_py_scan.json
+# Executed: 2026-11-30T21:12:42+05:30
+# Exit code: 1 (0 = no findings, 1 = findings, 2 = error)
+
+========================================================================
+SecretShield - Hardcoded Secret Scan
+========================================================================
+File scanned : false_positive_sample.py
+Lines scanned: 40
+Scanned at   : 2026-11-30T21:12:42+05:30
+Findings     : 1
+
+------------------------------------------------------------------------
+[F001] Private Key Material  (SS004, CWE-798)
+  Line       : 30
+  Severity   : LOW      Confidence: MEDIUM
+  Masked     : -----BEGIN PRIVATE KEY----- [key material redacted]
+  Risk       : A private key proves identity. Anyone holding it can impersonate the server or user, decrypt protected data or sign malicious content.
+  Fix        : Move the key to a protected file or key-management service and load it by path or reference at runtime.
+  Note       : marker only; no key material found next to it
+========================================================================
+Summary
+========================================================================
+Total findings      : 1
+By severity         : HIGH 0, MEDIUM 0, LOW 1
+By confidence       : HIGH 0, MEDIUM 1, LOW 0
+  - Private Key Material: 1
+Rules triggered     : 1 of 5 (SS004)
+Heuristic risk score: 3/100 (Low)
+Note: heuristic indicator, not a CVSS score. Zero findings does not prove the code is secure.
+========================================================================
+Sanitized JSON report saved to: evidence/scan_results/false_positive_sample_py_scan.json

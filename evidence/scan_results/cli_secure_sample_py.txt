@@ -1,0 +1,23 @@
+# Command: python cli.py scan samples/secure_sample.py --output evidence/scan_results/secure_sample_py_scan.json
+# Executed: 2026-11-30T21:12:41+05:30
+# Exit code: 0 (0 = no findings, 1 = findings, 2 = error)
+
+========================================================================
+SecretShield - Hardcoded Secret Scan
+========================================================================
+File scanned : secure_sample.py
+Lines scanned: 36
+Scanned at   : 2026-11-30T21:12:41+05:30
+Findings     : 0
+
+========================================================================
+Summary
+========================================================================
+Total findings      : 0
+By severity         : HIGH 0, MEDIUM 0, LOW 0
+By confidence       : HIGH 0, MEDIUM 0, LOW 0
+Rules triggered     : 0 of 5 (none)
+Heuristic risk score: 0/100 (None detected)
+Note: heuristic indicator, not a CVSS score. Zero findings does not prove the code is secure.
+========================================================================
+Sanitized JSON report saved to: evidence/scan_results/secure_sample_py_scan.json

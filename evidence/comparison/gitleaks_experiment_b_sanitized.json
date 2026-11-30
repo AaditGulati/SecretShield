@@ -1,0 +1,78 @@
+{
+  "note": "Run with --redact; Secret, Match and Line fields removed by SecretShield before saving",
+  "version": "8.30.1",
+  "findings": [
+    {
+      "RuleID": "private-key",
+      "Description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "File": "vulnerable_sample.py",
+      "StartLine": 17,
+      "EndLine": 20,
+      "Entropy": 5.2340546
+    },
+    {
+      "RuleID": "generic-api-key",
+      "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+      "File": "vulnerable_sample.py",
+      "StartLine": 5,
+      "EndLine": 5,
+      "Entropy": 4.2516294
+    },
+    {
+      "RuleID": "generic-api-key",
+      "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+      "File": "vulnerable_sample.py",
+      "StartLine": 6,
+      "EndLine": 6,
+      "Entropy": 4.2516294
+    },
+    {
+      "RuleID": "generic-api-key",
+      "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+      "File": "vulnerable_sample.py",
+      "StartLine": 8,
+      "EndLine": 8,
+      "Entropy": 4.418296
+    },
+    {
+      "RuleID": "generic-api-key",
+      "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+      "File": "vulnerable_sample.py",
+      "StartLine": 9,
+      "EndLine": 9,
+      "Entropy": 4.168296
+    },
+    {
+      "RuleID": "generic-api-key",
+      "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+      "File": "vulnerable_sample.py",
+      "StartLine": 11,
+      "EndLine": 11,
+      "Entropy": 4.2201757
+    },
+    {
+      "RuleID": "generic-api-key",
+      "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+      "File": "vulnerable_sample.py",
+      "StartLine": 12,
+      "EndLine": 12,
+      "Entropy": 4.3035088
+    },
+    {
+      "RuleID": "generic-api-key",
+      "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+      "File": "vulnerable_sample.py",
+      "StartLine": 28,
+      "EndLine": 28,
+      "Entropy": 4.3349624
+    },
+    {
+      "RuleID": "private-key",
+      "Description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "File": "vulnerable_sample.py",
+      "StartLine": 17,
+      "EndLine": 20,
+      "Entropy": 4.622174
+    }
+  ]
+}

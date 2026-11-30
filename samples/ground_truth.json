@@ -1,0 +1,123 @@
+{
+  "_meta": {
+    "status": "PROVISIONAL - labels drafted by the AI assistant; they must be independently reviewed and confirmed by the student before the results are used in the report.",
+    "created": "2026-11-30",
+    "labelling_method": "Each label was written from the intended meaning of the synthetic line BEFORE the scanner was run on the samples. Labels were not copied from scanner output.",
+    "matching_rule": "A detection is a true positive when filename, line and rule_id all match an expected entry.",
+    "classification_values": {
+      "hardcoded_secret": "A credential value is present in the file and would be exposed if the file were shared.",
+      "benign": "Looks credential-related but contains no credential value."
+    },
+    "all_values_synthetic": true
+  },
+  "samples": {
+    "vulnerable_sample.py": {
+      "expected": [
+        {"line": 5, "rule_id": "SS001", "category": "Hardcoded Password", "classification": "hardcoded_secret", "explanation": "DB_PASSWORD assigned a literal password."},
+        {"line": 6, "rule_id": "SS001", "category": "Hardcoded Password", "classification": "hardcoded_secret", "explanation": "ADMIN_PASSWORD assigned a literal password."},
+        {"line": 8, "rule_id": "SS002", "category": "Hardcoded API Key", "classification": "hardcoded_secret", "explanation": "API_KEY assigned a literal key."},
+        {"line": 9, "rule_id": "SS002", "category": "Hardcoded API Key", "classification": "hardcoded_secret", "explanation": "SECRET_KEY assigned a literal key."},
+        {"line": 11, "rule_id": "SS003", "category": "Hardcoded Authentication Token", "classification": "hardcoded_secret", "explanation": "AUTH_TOKEN assigned a literal token."},
+        {"line": 12, "rule_id": "SS003", "category": "Hardcoded Authentication Token", "classification": "hardcoded_secret", "explanation": "REFRESH_TOKEN assigned a literal token."},
+        {"line": 14, "rule_id": "SS005", "category": "Database Connection String with Credentials", "classification": "hardcoded_secret", "explanation": "PostgreSQL URI with user:password embedded."},
+        {"line": 15, "rule_id": "SS005", "category": "Database Connection String with Credentials", "classification": "hardcoded_secret", "explanation": "MongoDB URI with user:password embedded."},
+        {"line": 17, "rule_id": "SS004", "category": "Private Key Material", "classification": "hardcoded_secret", "explanation": "Private-key block (fake base64 body) stored in a string."},
+        {"line": 24, "rule_id": "SS003", "category": "Hardcoded Authentication Token", "classification": "hardcoded_secret", "explanation": "Literal Bearer token in an Authorization header."},
+        {"line": 28, "rule_id": "SS001", "category": "Hardcoded Password", "classification": "hardcoded_secret", "explanation": "Default argument value is a literal password."}
+      ],
+      "negatives": [
+        {"line": 29, "explanation": "Dictionary key 'password' refers to a variable, not a literal value."}
+      ]
+    },
+    "secure_sample.py": {
+      "expected": [],
+      "negatives": [
+        {"line": 8, "explanation": "Environment-variable lookup (os.getenv)."},
+        {"line": 9, "explanation": "Environment-variable lookup (os.environ)."},
+        {"line": 11, "explanation": "Environment-variable lookup."},
+        {"line": 12, "explanation": "Environment-variable lookup."},
+        {"line": 14, "explanation": "Environment-variable lookup."},
+        {"line": 15, "explanation": "Environment-variable lookup."},
+        {"line": 17, "explanation": "Environment-variable lookup."},
+        {"line": 18, "explanation": "Environment-variable lookup."},
+        {"line": 21, "explanation": "Default value is a file path, not a credential."},
+        {"line": 29, "explanation": "f-string builds the header from a runtime variable."},
+        {"line": 33, "explanation": "Default argument is None."},
+        {"line": 35, "explanation": "Environment-variable lookup."}
+      ]
+    },
+    "mixed_sample.py": {
+      "expected": [
+        {"line": 15, "rule_id": "SS001", "category": "Hardcoded Password", "classification": "hardcoded_secret", "explanation": "SMTP_PASSWORD assigned a literal password."},
+        {"line": 16, "rule_id": "SS002", "category": "Hardcoded API Key", "classification": "hardcoded_secret", "explanation": "MAPS_API_KEY assigned a literal key."},
+        {"line": 25, "rule_id": "SS001", "category": "Hardcoded Password", "classification": "hardcoded_secret", "explanation": "Weak default password 'changeme' is still a hardcoded credential."},
+        {"line": 28, "rule_id": "SS003", "category": "Hardcoded Authentication Token", "classification": "hardcoded_secret", "explanation": "Hardcoded fallback token inside os.getenv()."},
+        {"line": 36, "rule_id": "SS003", "category": "Hardcoded Authentication Token", "classification": "hardcoded_secret", "explanation": "Commented-out token is still exposed in the file."},
+        {"line": 39, "rule_id": "SS005", "category": "Database Connection String with Credentials", "classification": "hardcoded_secret", "explanation": "MySQL URI with user:password embedded."}
+      ],
+      "negatives": [
+        {"line": 7, "explanation": "Ordinary application name."},
+        {"line": 8, "explanation": "Ordinary e-mail address."},
+        {"line": 11, "explanation": "Environment-variable lookup."},
+        {"line": 12, "explanation": "Environment-variable lookup."},
+        {"line": 19, "explanation": "Angle-bracket placeholder."},
+        {"line": 20, "explanation": "Instructional placeholder ('your-...-here')."},
+        {"line": 21, "explanation": "Empty string."},
+        {"line": 22, "explanation": "None value."},
+        {"line": 31, "explanation": "Numeric policy setting."},
+        {"line": 32, "explanation": "User-facing message that mentions a password."},
+        {"line": 33, "explanation": "HTTP header name."}
+      ]
+    },
+    "false_positive_sample.py": {
+      "expected": [],
+      "negatives": [
+        {"line": 7, "explanation": "Empty string."},
+        {"line": 8, "explanation": "None value."},
+        {"line": 9, "explanation": "Environment-variable lookup."},
+        {"line": 10, "explanation": "Environment-variable lookup."},
+        {"line": 11, "explanation": "Angle-bracket placeholder."},
+        {"line": 12, "explanation": "${VAR} template reference."},
+        {"line": 13, "explanation": "{{ }} template reference."},
+        {"line": 14, "explanation": "Masked placeholder."},
+        {"line": 15, "explanation": "Name of an environment variable."},
+        {"line": 16, "explanation": "Form-field name."},
+        {"line": 17, "explanation": "Numeric policy setting."},
+        {"line": 18, "explanation": "Token type label, not a token."},
+        {"line": 19, "explanation": "URL of a password-reset page."},
+        {"line": 20, "explanation": "File path."},
+        {"line": 24, "explanation": "Docstring text."},
+        {"line": 30, "explanation": "Private-key marker used in a string comparison; no key material."},
+        {"line": 34, "explanation": "f-string builds the header from a runtime variable."},
+        {"line": 37, "explanation": "Connection string uses ${...} references, not credentials."},
+        {"line": 38, "explanation": "Help text."},
+        {"line": 39, "explanation": "UI label."},
+        {"line": 40, "explanation": "UI prompt."}
+      ]
+    },
+    "vulnerable_config.json": {
+      "expected": [
+        {"line": 7, "rule_id": "SS001", "category": "Hardcoded Password", "classification": "hardcoded_secret", "explanation": "JSON password field with a literal value."},
+        {"line": 9, "rule_id": "SS002", "category": "Hardcoded API Key", "classification": "hardcoded_secret", "explanation": "JSON API key field with a literal value."},
+        {"line": 10, "rule_id": "SS003", "category": "Hardcoded Authentication Token", "classification": "hardcoded_secret", "explanation": "JSON access token field with a literal value."},
+        {"line": 11, "rule_id": "SS005", "category": "Database Connection String with Credentials", "classification": "hardcoded_secret", "explanation": "PostgreSQL URI with user:password embedded."},
+        {"line": 12, "rule_id": "SS004", "category": "Private Key Material", "classification": "hardcoded_secret", "explanation": "Single-line private key with escaped newlines (fake body)."}
+      ],
+      "negatives": [
+        {"line": 5, "explanation": "Host name."},
+        {"line": 6, "explanation": "User name only."}
+      ]
+    },
+    "vulnerable_config.env": {
+      "expected": [
+        {"line": 4, "rule_id": "SS001", "category": "Hardcoded Password", "classification": "hardcoded_secret", "explanation": "Unquoted password value."},
+        {"line": 5, "rule_id": "SS002", "category": "Hardcoded API Key", "classification": "hardcoded_secret", "explanation": "Exported API key value."},
+        {"line": 6, "rule_id": "SS003", "category": "Hardcoded Authentication Token", "classification": "hardcoded_secret", "explanation": "Quoted token value."},
+        {"line": 7, "rule_id": "SS005", "category": "Database Connection String with Credentials", "classification": "hardcoded_secret", "explanation": "Redis URI with an embedded password."}
+      ],
+      "negatives": [
+        {"line": 8, "explanation": "Empty value."}
+      ]
+    }
+  }
+}

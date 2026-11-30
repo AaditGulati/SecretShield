@@ -1,0 +1,33 @@
+$ python -m pytest tests/test_security.py -v
+# executed 2026-11-30T21:12:41+05:30 | exit 0 | 0.9s
+
+============================= test session starts =============================
+platform win32 -- Python 3.11.7, pytest-8.4.2, pluggy-1.7.0 -- D:\SecretShield\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\SecretShield
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 20 items
+
+tests/test_security.py::test_unsupported_extension_is_rejected PASSED    [  5%]
+tests/test_security.py::test_nonexistent_file_is_reported_safely PASSED  [ 10%]
+tests/test_security.py::test_directory_is_rejected PASSED                [ 15%]
+tests/test_security.py::test_oversized_file_is_rejected_before_reading PASSED [ 20%]
+tests/test_security.py::test_file_at_exact_limit_is_accepted PASSED      [ 25%]
+tests/test_security.py::test_oversized_pasted_text_is_rejected PASSED    [ 30%]
+tests/test_security.py::test_binary_file_is_rejected PASSED              [ 35%]
+tests/test_security.py::test_invalid_utf8_is_rejected PASSED             [ 40%]
+tests/test_security.py::test_malformed_content_does_not_crash PASSED     [ 45%]
+tests/test_security.py::test_unusual_filenames_are_sanitized PASSED      [ 50%]
+tests/test_security.py::test_scanned_code_is_never_executed PASSED       [ 55%]
+tests/test_security.py::test_scanning_does_not_modify_or_copy_files PASSED [ 60%]
+tests/test_security.py::test_scanner_makes_no_network_connections PASSED [ 65%]
+tests/test_security.py::test_findings_never_contain_raw_secrets PASSED   [ 70%]
+tests/test_security.py::test_error_messages_do_not_echo_content PASSED   [ 75%]
+tests/test_security.py::test_json_and_html_reports_contain_no_secrets PASSED [ 80%]
+tests/test_security.py::test_html_report_escapes_user_controlled_content PASSED [ 85%]
+tests/test_security.py::test_cli_output_contains_no_raw_secrets PASSED   [ 90%]
+tests/test_security.py::test_cli_refuses_to_overwrite_input PASSED       [ 95%]
+tests/test_security.py::test_engine_has_no_dangerous_calls PASSED        [100%]
+
+============================= 20 passed in 0.38s ==============================

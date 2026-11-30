@@ -1,0 +1,5 @@
+$ python scripts/build_evidence_index.py
+# executed 2026-11-30T21:15:20+05:30 | exit 0 | 1.5s
+
+index: 60/60 images verified; duplicates: none; problems: none
+contact sheet: evidence\contact_sheet_screenshots.png

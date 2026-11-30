@@ -1,0 +1,108 @@
+# Command: python cli.py scan samples/vulnerable_sample.py --output evidence/scan_results/vulnerable_sample_py_scan.json
+# Executed: 2026-11-30T21:12:41+05:30
+# Exit code: 1 (0 = no findings, 1 = findings, 2 = error)
+
+========================================================================
+SecretShield - Hardcoded Secret Scan
+========================================================================
+File scanned : vulnerable_sample.py
+Lines scanned: 29
+Scanned at   : 2026-11-30T21:12:41+05:30
+Findings     : 11
+
+------------------------------------------------------------------------
+[F001] Hardcoded Password  (SS001, CWE-798)
+  Line       : 5   Variable: DB_PASSWORD
+  Severity   : HIGH     Confidence: HIGH
+  Masked     : ********
+  Risk       : Anyone who can read the code (teammates, a public repository, a leaked archive) can log in with this password and access the protected system.
+  Fix        : Read the password at runtime from an environment variable (development) or a secret manager (production).
+------------------------------------------------------------------------
+[F002] Hardcoded Password  (SS001, CWE-798)
+  Line       : 6   Variable: ADMIN_PASSWORD
+  Severity   : HIGH     Confidence: HIGH
+  Masked     : ********
+  Risk       : Anyone who can read the code (teammates, a public repository, a leaked archive) can log in with this password and access the protected system.
+  Fix        : Read the password at runtime from an environment variable (development) or a secret manager (production).
+------------------------------------------------------------------------
+[F003] Hardcoded API Key  (SS002, CWE-798)
+  Line       : 8   Variable: API_KEY
+  Severity   : HIGH     Confidence: HIGH
+  Masked     : ********
+  Risk       : An exposed API key lets others call the service as your application, which can cause data exposure, quota abuse or unexpected charges.
+  Fix        : Load the key from an environment variable or secret manager and restrict the key's permissions.
+------------------------------------------------------------------------
+[F004] Hardcoded API Key  (SS002, CWE-798)
+  Line       : 9   Variable: SECRET_KEY
+  Severity   : HIGH     Confidence: HIGH
+  Masked     : ********
+  Risk       : An exposed API key lets others call the service as your application, which can cause data exposure, quota abuse or unexpected charges.
+  Fix        : Load the key from an environment variable or secret manager and restrict the key's permissions.
+------------------------------------------------------------------------
+[F005] Hardcoded Authentication Token  (SS003, CWE-798)
+  Line       : 11   Variable: AUTH_TOKEN
+  Severity   : MEDIUM   Confidence: HIGH
+  Masked     : ********
+  Risk       : A leaked token lets an attacker act as the token's owner until it expires or is revoked. Long-lived tokens give attackers more time.
+  Fix        : Obtain tokens at runtime through the proper login/OAuth flow, or read them from secure configuration.
+------------------------------------------------------------------------
+[F006] Hardcoded Authentication Token  (SS003, CWE-798)
+  Line       : 12   Variable: REFRESH_TOKEN
+  Severity   : MEDIUM   Confidence: HIGH
+  Masked     : ********
+  Risk       : A leaked token lets an attacker act as the token's owner until it expires or is revoked. Long-lived tokens give attackers more time.
+  Fix        : Obtain tokens at runtime through the proper login/OAuth flow, or read them from secure configuration.
+------------------------------------------------------------------------
+[F007] Database Connection String with Credentials  (SS005, CWE-798)
+  Line       : 14   Variable: DATABASE_URL
+  Severity   : MEDIUM   Confidence: HIGH
+  Masked     : postgresql://********:********@********
+  Risk       : The connection string gives direct database access. An attacker could read, modify or delete application data.
+  Fix        : Read the whole connection string (or just the password) from secure configuration such as a DATABASE_URL environment variable.
+  Note       : local development host (credentials are often reused elsewhere)
+------------------------------------------------------------------------
+[F008] Database Connection String with Credentials  (SS005, CWE-798)
+  Line       : 15   Variable: ANALYTICS_DB
+  Severity   : HIGH     Confidence: HIGH
+  Masked     : mongodb://********:********@********
+  Risk       : The connection string gives direct database access. An attacker could read, modify or delete application data.
+  Fix        : Read the whole connection string (or just the password) from secure configuration such as a DATABASE_URL environment variable.
+------------------------------------------------------------------------
+[F009] Private Key Material  (SS004, CWE-798)
+  Line       : 17   Variable: PRIVATE_KEY
+  Severity   : HIGH     Confidence: HIGH
+  Masked     : -----BEGIN PRIVATE KEY----- [key material redacted]
+  Risk       : A private key proves identity. Anyone holding it can impersonate the server or user, decrypt protected data or sign malicious content.
+  Fix        : Move the key to a protected file or key-management service and load it by path or reference at runtime.
+  Note       : key material follows the marker
+------------------------------------------------------------------------
+[F010] Hardcoded Authentication Token  (SS003, CWE-798)
+  Line       : 24   Variable: Authorization
+  Severity   : MEDIUM   Confidence: HIGH
+  Masked     : ********
+  Risk       : A leaked token lets an attacker act as the token's owner until it expires or is revoked. Long-lived tokens give attackers more time.
+  Fix        : Obtain tokens at runtime through the proper login/OAuth flow, or read them from secure configuration.
+  Note       : literal Bearer authorization value
+------------------------------------------------------------------------
+[F011] Hardcoded Password  (SS001, CWE-798)
+  Line       : 28   Variable: password
+  Severity   : HIGH     Confidence: HIGH
+  Masked     : ********
+  Risk       : Anyone who can read the code (teammates, a public repository, a leaked archive) can log in with this password and access the protected system.
+  Fix        : Read the password at runtime from an environment variable (development) or a secret manager (production).
+========================================================================
+Summary
+========================================================================
+Total findings      : 11
+By severity         : HIGH 7, MEDIUM 4, LOW 0
+By confidence       : HIGH 11, MEDIUM 0, LOW 0
+  - Database Connection String with Credentials: 2
+  - Hardcoded API Key: 2
+  - Hardcoded Authentication Token: 3
+  - Hardcoded Password: 3
+  - Private Key Material: 1
+Rules triggered     : 5 of 5 (SS001, SS002, SS003, SS004, SS005)
+Heuristic risk score: 100/100 (Critical)
+Note: heuristic indicator, not a CVSS score. Zero findings does not prove the code is secure.
+========================================================================
+Sanitized JSON report saved to: evidence/scan_results/vulnerable_sample_py_scan.json

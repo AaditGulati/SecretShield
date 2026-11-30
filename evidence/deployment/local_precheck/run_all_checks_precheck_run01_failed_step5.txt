@@ -1,0 +1,42 @@
+$ python scripts/deployment_test.py --local
+# executed 2026-11-30T21:15:14+05:30 | exit 1 | 45.5s
+
+captured DEP_01_public_overview.png (248,865 bytes)
+[PASSED] 01 Open the public URL - app found in top-level page; UI ready after 4.0s; page URL http://127.0.0.1:8502/
+[PASSED] 02 Public demo mode is active - sidebar shows 'Public demo mode'
+captured DEP_02_cloud_privacy_notice.png (42,459 bytes)
+[PASSED] 03 Privacy statement distinguishes cloud processing - privacy card describes cloud-server processing and no visitor input
+captured DEP_03_scan_page_no_code_inputs.png (133,544 bytes)
+[PASSED] 04 No paste box or file upload exists - 0 textareas, 0 file inputs, 0 uploader widgets, 0 main-area text boxes
+[FAILED] 05 Load the synthetic vulnerable sample - AssertionError: preview not masked
+captured DEP_05_scan_result.png (23,482 bytes)
+[PASSED] 06 Scan and compare counts with the engine - UI matches engine: {'Total findings': '11', 'High severity': '7', 'Medium severity': '4', 'Low severity': '0'}, risk 100/100
+captured DEP_06_findings_table.png (86,830 bytes)
+[PASSED] 07 Findings table is masked - 11 findings rendered, values masked
+captured DEP_07_readonly_workspace.png (149,488 bytes)
+[PASSED] 08 Read-only workspace and suggested replacements - no textarea; replacements applied in read-only masked view
+captured DEP_08_verification_partial.png (28,090 bytes)
+[PASSED] 09 Verification rescan after automatic replacements - before/after/resolved = 11/3/8 (engine 11/3/8)
+captured DEP_09_verification_secure_reference.png (31,442 bytes)
+[PASSED] 10 Verification rescan of the secure reference - 0 findings after loading the secure reference
+captured DEP_10_security_report.png (219,363 bytes)
+[PASSED] 11 Download and validate the sanitized reports - downloaded secretshield_report_vulnerable_sample_py.json and secretshield_report_vulnerable_sample_py.html; 11 findings; verification after=0; 0 raw values
+[PASSED] 12 Secure sample - secure_sample.py: 0 findings (engine 0)
+captured DEP_11_mixed_sample_result.png (23,722 bytes)
+[PASSED] 13 Mixed sample - mixed_sample.py: 6 findings (engine 6)
+[PASSED] 14 False-positive sample - false_positive_sample.py: 1 findings (engine 1)
+captured DEP_12_about_processing_location.png (148,861 bytes)
+[PASSED] 15 About page processing location - About page states Public demo mode and both processing locations
+[PASSED] 16 Clear session 
+[PASSED] 17 Application remains functional; no leaks or errors - all pages reachable; 0 exceptions; 0 raw values across 9 page captures; 0 console errors in total (0 from the hosting wrapper)
+
+Deployment test (local): 16/17 steps passed
+Traceback (most recent call last):
+  File "D:\SecretShield\scripts\deployment_test.py", line 126, in step
+    detail = func() or ""
+             ^^^^^^
+  File "D:\SecretShield\scripts\deployment_test.py", line 251, in s5
+    check("********" in body, "preview not masked")
+  File "D:\SecretShield\scripts\deployment_test.py", line 62, in check
+    raise AssertionError(message)
+AssertionError: preview not masked

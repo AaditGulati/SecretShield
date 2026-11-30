@@ -1,0 +1,55 @@
+# Command: python cli.py scan samples/vulnerable_config.env --output evidence/scan_results/vulnerable_config_env_scan.json
+# Executed: 2026-11-30T21:12:42+05:30
+# Exit code: 1 (0 = no findings, 1 = findings, 2 = error)
+
+========================================================================
+SecretShield - Hardcoded Secret Scan
+========================================================================
+File scanned : vulnerable_config.env
+Lines scanned: 9
+Scanned at   : 2026-11-30T21:12:42+05:30
+Findings     : 4
+
+------------------------------------------------------------------------
+[F001] Hardcoded Password  (SS001, CWE-798)
+  Line       : 4   Variable: DB_PASSWORD
+  Severity   : HIGH     Confidence: HIGH
+  Masked     : ********
+  Risk       : Anyone who can read the code (teammates, a public repository, a leaked archive) can log in with this password and access the protected system.
+  Fix        : Read the password at runtime from an environment variable (development) or a secret manager (production).
+------------------------------------------------------------------------
+[F002] Hardcoded API Key  (SS002, CWE-798)
+  Line       : 5   Variable: MAIL_API_KEY
+  Severity   : HIGH     Confidence: HIGH
+  Masked     : ********
+  Risk       : An exposed API key lets others call the service as your application, which can cause data exposure, quota abuse or unexpected charges.
+  Fix        : Load the key from an environment variable or secret manager and restrict the key's permissions.
+------------------------------------------------------------------------
+[F003] Hardcoded Authentication Token  (SS003, CWE-798)
+  Line       : 6   Variable: GITHUB_TOKEN
+  Severity   : MEDIUM   Confidence: HIGH
+  Masked     : ********
+  Risk       : A leaked token lets an attacker act as the token's owner until it expires or is revoked. Long-lived tokens give attackers more time.
+  Fix        : Obtain tokens at runtime through the proper login/OAuth flow, or read them from secure configuration.
+------------------------------------------------------------------------
+[F004] Database Connection String with Credentials  (SS005, CWE-798)
+  Line       : 7   Variable: REDIS_URL
+  Severity   : HIGH     Confidence: HIGH
+  Masked     : redis://********:********@********
+  Risk       : The connection string gives direct database access. An attacker could read, modify or delete application data.
+  Fix        : Read the whole connection string (or just the password) from secure configuration such as a DATABASE_URL environment variable.
+========================================================================
+Summary
+========================================================================
+Total findings      : 4
+By severity         : HIGH 3, MEDIUM 1, LOW 0
+By confidence       : HIGH 4, MEDIUM 0, LOW 0
+  - Database Connection String with Credentials: 1
+  - Hardcoded API Key: 1
+  - Hardcoded Authentication Token: 1
+  - Hardcoded Password: 1
+Rules triggered     : 4 of 5 (SS001, SS002, SS003, SS005)
+Heuristic risk score: 85/100 (Critical)
+Note: heuristic indicator, not a CVSS score. Zero findings does not prove the code is secure.
+========================================================================
+Sanitized JSON report saved to: evidence/scan_results/vulnerable_config_env_scan.json

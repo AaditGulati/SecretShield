@@ -1,0 +1,64 @@
+# Command: python cli.py scan samples/vulnerable_config.json --output evidence/scan_results/vulnerable_config_json_scan.json
+# Executed: 2026-11-30T21:12:42+05:30
+# Exit code: 1 (0 = no findings, 1 = findings, 2 = error)
+
+========================================================================
+SecretShield - Hardcoded Secret Scan
+========================================================================
+File scanned : vulnerable_config.json
+Lines scanned: 13
+Scanned at   : 2026-11-30T21:12:42+05:30
+Findings     : 5
+
+------------------------------------------------------------------------
+[F001] Hardcoded Password  (SS001, CWE-798)
+  Line       : 7   Variable: password
+  Severity   : HIGH     Confidence: HIGH
+  Masked     : ********
+  Risk       : Anyone who can read the code (teammates, a public repository, a leaked archive) can log in with this password and access the protected system.
+  Fix        : Read the password at runtime from an environment variable (development) or a secret manager (production).
+------------------------------------------------------------------------
+[F002] Hardcoded API Key  (SS002, CWE-798)
+  Line       : 9   Variable: payment_api_key
+  Severity   : HIGH     Confidence: HIGH
+  Masked     : ********
+  Risk       : An exposed API key lets others call the service as your application, which can cause data exposure, quota abuse or unexpected charges.
+  Fix        : Load the key from an environment variable or secret manager and restrict the key's permissions.
+------------------------------------------------------------------------
+[F003] Hardcoded Authentication Token  (SS003, CWE-798)
+  Line       : 10   Variable: service_access_token
+  Severity   : MEDIUM   Confidence: HIGH
+  Masked     : ********
+  Risk       : A leaked token lets an attacker act as the token's owner until it expires or is revoked. Long-lived tokens give attackers more time.
+  Fix        : Obtain tokens at runtime through the proper login/OAuth flow, or read them from secure configuration.
+------------------------------------------------------------------------
+[F004] Database Connection String with Credentials  (SS005, CWE-798)
+  Line       : 11   Variable: connection_string
+  Severity   : HIGH     Confidence: HIGH
+  Masked     : postgresql://********:********@********
+  Risk       : The connection string gives direct database access. An attacker could read, modify or delete application data.
+  Fix        : Read the whole connection string (or just the password) from secure configuration such as a DATABASE_URL environment variable.
+------------------------------------------------------------------------
+[F005] Private Key Material  (SS004, CWE-798)
+  Line       : 12   Variable: tls_private_key
+  Severity   : HIGH     Confidence: HIGH
+  Masked     : -----BEGIN RSA PRIVATE KEY----- [key material redacted]
+  Risk       : A private key proves identity. Anyone holding it can impersonate the server or user, decrypt protected data or sign malicious content.
+  Fix        : Move the key to a protected file or key-management service and load it by path or reference at runtime.
+  Note       : key material follows the marker
+========================================================================
+Summary
+========================================================================
+Total findings      : 5
+By severity         : HIGH 4, MEDIUM 1, LOW 0
+By confidence       : HIGH 5, MEDIUM 0, LOW 0
+  - Database Connection String with Credentials: 1
+  - Hardcoded API Key: 1
+  - Hardcoded Authentication Token: 1
+  - Hardcoded Password: 1
+  - Private Key Material: 1
+Rules triggered     : 5 of 5 (SS001, SS002, SS003, SS004, SS005)
+Heuristic risk score: 100/100 (Critical)
+Note: heuristic indicator, not a CVSS score. Zero findings does not prove the code is secure.
+========================================================================
+Sanitized JSON report saved to: evidence/scan_results/vulnerable_config_json_scan.json

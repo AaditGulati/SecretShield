@@ -1,0 +1,134 @@
+[
+  {
+    "id": "DEP_01",
+    "file": "evidence/deployment/local_precheck/screenshots/DEP_01_public_overview.png",
+    "caption": "Public URL opened in Chromium: overview page with the Public demo mode sidebar notice.",
+    "captured_at": "2026-11-30T21:37:36+05:30",
+    "bytes": 248865,
+    "width": 1440,
+    "height": 1000,
+    "sha256": "49e57e70b4f608a092e1f06f30dfca19e790f1cca2a96be31113a323a1ab0e89",
+    "type": "Browser screenshot of the running application (Playwright, Chromium)"
+  },
+  {
+    "id": "DEP_02",
+    "file": "evidence/deployment/local_precheck/screenshots/DEP_02_cloud_privacy_notice.png",
+    "caption": "Privacy statement shown in public demo mode (cloud-server processing, no visitor input).",
+    "captured_at": "2026-11-30T21:37:38+05:30",
+    "bytes": 42459,
+    "width": 482,
+    "height": 289,
+    "sha256": "252d0f6182a860433c51d390713e49a76542602c79001200239d254892e4fbad",
+    "type": "Browser screenshot of the running application (Playwright, Chromium)"
+  },
+  {
+    "id": "DEP_03",
+    "file": "evidence/deployment/local_precheck/screenshots/DEP_03_scan_page_no_code_inputs.png",
+    "caption": "Scanner in public demo mode: no paste box, no filename field and no file upload.",
+    "captured_at": "2026-11-30T21:37:40+05:30",
+    "bytes": 133559,
+    "width": 1440,
+    "height": 1000,
+    "sha256": "7685d78c34fc945ddc06b023f91075eb81fdc06dcb45ecd7ded5fe230768f0c3",
+    "type": "Browser screenshot of the running application (Playwright, Chromium)"
+  },
+  {
+    "id": "DEP_04",
+    "file": "evidence/deployment/local_precheck/screenshots/DEP_04_sample_masked_preview.png",
+    "caption": "Synthetic vulnerable sample selected; read-only preview with detected values masked.",
+    "captured_at": "2026-11-30T21:37:42+05:30",
+    "bytes": 184397,
+    "width": 1440,
+    "height": 1000,
+    "sha256": "d5793fd5d6693959c8dd53d6f7ec096a8445a6439d3fd1f7c22ac25612439665",
+    "type": "Browser screenshot of the running application (Playwright, Chromium)"
+  },
+  {
+    "id": "DEP_05",
+    "file": "evidence/deployment/local_precheck/screenshots/DEP_05_scan_result.png",
+    "caption": "Scan result for vulnerable_sample.py produced by the server.",
+    "captured_at": "2026-11-30T21:37:45+05:30",
+    "bytes": 23443,
+    "width": 980,
+    "height": 236,
+    "sha256": "a9463820dff2614432407beaa8e3cc42030c7bc805f7b52b5be093b935d5d522",
+    "type": "Browser screenshot of the running application (Playwright, Chromium)"
+  },
+  {
+    "id": "DEP_06",
+    "file": "evidence/deployment/local_precheck/screenshots/DEP_06_findings_table.png",
+    "caption": "Findings table with masked values only.",
+    "captured_at": "2026-11-30T21:37:47+05:30",
+    "bytes": 86830,
+    "width": 980,
+    "height": 685,
+    "sha256": "1e827b38b7b6561aeb489923e89e90e33a8042119ecdce2faf5f93509641c5a3",
+    "type": "Browser screenshot of the running application (Playwright, Chromium)"
+  },
+  {
+    "id": "DEP_07",
+    "file": "evidence/deployment/local_precheck/screenshots/DEP_07_readonly_workspace.png",
+    "caption": "Read-only corrected-code view after applying the suggested replacements.",
+    "captured_at": "2026-11-30T21:37:50+05:30",
+    "bytes": 149480,
+    "width": 980,
+    "height": 934,
+    "sha256": "3f1141d84ce83e6ac52644d7cb8b9abaaa18d169d05dc5acf81b2c1a848188d6",
+    "type": "Browser screenshot of the running application (Playwright, Chromium)"
+  },
+  {
+    "id": "DEP_08",
+    "file": "evidence/deployment/local_precheck/screenshots/DEP_08_verification_partial.png",
+    "caption": "Verification rescan after automatic replacements: resolved and remaining findings.",
+    "captured_at": "2026-11-30T21:37:52+05:30",
+    "bytes": 28033,
+    "width": 980,
+    "height": 311,
+    "sha256": "f8846c24fa546172a93e9b92058145000ee9f73a78a745fe7b6fc3610d6ad6c2",
+    "type": "Browser screenshot of the running application (Playwright, Chromium)"
+  },
+  {
+    "id": "DEP_09",
+    "file": "evidence/deployment/local_precheck/screenshots/DEP_09_verification_secure_reference.png",
+    "caption": "Verification rescan of the secure reference version: zero findings.",
+    "captured_at": "2026-11-30T21:37:55+05:30",
+    "bytes": 31442,
+    "width": 980,
+    "height": 332,
+    "sha256": "b987e0d6dc2da5cf64ad426a4e8974ee7d8c079c41c15a57098a4e1d7559422d",
+    "type": "Browser screenshot of the running application (Playwright, Chromium)"
+  },
+  {
+    "id": "DEP_10",
+    "file": "evidence/deployment/local_precheck/screenshots/DEP_10_security_report.png",
+    "caption": "Sanitized security report showing Public demo mode and processing location.",
+    "captured_at": "2026-11-30T21:37:58+05:30",
+    "bytes": 219295,
+    "width": 980,
+    "height": 1658,
+    "sha256": "d73eb80b8db05c0e80379e90505211418b9844f651fe1c4f7d1af983a5acaaf6",
+    "type": "Browser screenshot of the running application (Playwright, Chromium)"
+  },
+  {
+    "id": "DEP_11",
+    "file": "evidence/deployment/local_precheck/screenshots/DEP_11_mixed_sample_result.png",
+    "caption": "Scan result for mixed_sample.py in public demo mode.",
+    "captured_at": "2026-11-30T21:38:04+05:30",
+    "bytes": 23853,
+    "width": 980,
+    "height": 236,
+    "sha256": "8e485007075d103beaf807287c4e04048222da1da3a3de82a499fcb2d4ec1102",
+    "type": "Browser screenshot of the running application (Playwright, Chromium)"
+  },
+  {
+    "id": "DEP_12",
+    "file": "evidence/deployment/local_precheck/screenshots/DEP_12_about_processing_location.png",
+    "caption": "About page: security controls and local vs hosted processing statements.",
+    "captured_at": "2026-11-30T21:38:09+05:30",
+    "bytes": 148861,
+    "width": 980,
+    "height": 861,
+    "sha256": "ee58a9b4c19cb4ce0eb1f9e602b291f3a19049a923965d47ab6ef5fcea49e7c1",
+    "type": "Browser screenshot of the running application (Playwright, Chromium)"
+  }
+]

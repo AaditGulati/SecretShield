@@ -1,0 +1,13 @@
+{
+  "app_name": "SecretShield Demo Config",
+  "environment": "development",
+  "database": {
+    "host": "localhost",
+    "username": "demo_user",
+    "password": "FakeJsonDbPass2026"
+  },
+  "payment_api_key": "demo_payment_key_0000_not_real",
+  "service_access_token": "demo_access_token_json_1234",
+  "connection_string": "postgresql://json_user:FakeJsonConnPass9@db.demo.invalid:5432/app",
+  "tls_private_key": "-----BEGIN RSA PRIVATE KEY-----\nRmFrZSBrZXkgbWF0ZXJpYWwgZm9yIHRlc3Rpbmcgb25seQ==\n-----END RSA PRIVATE KEY-----"
+}

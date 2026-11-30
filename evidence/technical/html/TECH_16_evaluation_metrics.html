@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>TECH_16 - Evaluation metrics</title><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f1f5f9; color: #0f172a; font: 15px/1.5 "Segoe UI", Arial, sans-serif; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 22px 28px 30px; }
+.banner { background: #0b1220; color: #e2e8f0; padding: 12px 18px; border-radius: 10px; font-size: 13px; letter-spacing: .02em; }
+.banner b { color: #5eead4; }
+h1 { font-size: 24px; margin: 18px 0 4px; }
+.desc { color: #475569; margin: 0 0 14px; }
+h2 { font-size: 17px; margin: 22px 0 8px; }
+.src { font-size: 12.5px; color: #475569; background: #e2e8f0; border-radius: 6px; padding: 6px 10px; margin-bottom: 6px; font-family: Consolas, monospace; }
+.missing { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 10px 14px; border-radius: 8px; }
+pre { margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 12px 0; overflow: hidden; font: 13px/1.5 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; word-break: break-word; }
+pre .ln { display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: #64748b; user-select: none; }
+pre .row { display: block; padding: 0 14px 0 0; }
+pre.log .row { padding-left: 14px; }
+table { border-collapse: collapse; width: 100%; background: #fff; font-size: 13.5px; margin: 6px 0 10px; }
+th, td { border: 1px solid #cbd5e1; padding: 6px 9px; text-align: left; vertical-align: top; }
+th { background: #e2e8f0; }
+code { background: #e2e8f0; padding: 1px 5px; border-radius: 4px; font: 12.5px Consolas, monospace; }
+.md p, .md li { max-width: 1180px; }
+.svg { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; }
+.svg svg { width: 100%; height: auto; }
+.foot { margin-top: 18px; font-size: 12px; color: #64748b; }
+</style></head>
+<body><div class="wrap">
+<div class="banner"><b>Technical Evidence — Rendered Source Excerpts and Recorded Execution Logs</b><br>SecretShield v1.0.0 | TECH_16 | generated 2026-11-30T21:15:14+05:30 by scripts/build_tech_evidence.py</div>
+<h1>TECH_16 - Evaluation metrics</h1><p class="desc">Precision, recall and before/after results calculated by scripts/evaluate.py from actual scans.</p>
+<h2>Recorded evaluation results</h2><div class="src">evidence/test_results/evaluation_results.md | 2,459 bytes | modified 2026-11-30T21:15:14+05:30 | sha256 9dcf14c2dea5266c...</div><div class="md"><h2>SecretShield Evaluation Results (actual measurement)</h2><p>Generated: 2026-11-30T21:15:14+05:30</p><p class="desc"><i>Limited synthetic dataset written alongside the rules; results are not evidence of production-grade accuracy.</i></p><p>Ground-truth labels are provisional until reviewed by the student (samples/ground_truth.json).</p><h3>Detection metrics - all findings</h3><table><tr><th>Sample</th><th>Expected</th><th>Reported</th><th>TP</th><th>FP</th><th>FN</th><th>FP items</th><th>FN items</th></tr><tr><td>vulnerable_sample.py</td><td>11</td><td>11</td><td>11</td><td>0</td><td>0</td><td>-</td><td>-</td></tr><tr><td>secure_sample.py</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td><td>-</td></tr><tr><td>mixed_sample.py</td><td>6</td><td>6</td><td>6</td><td>0</td><td>0</td><td>-</td><td>-</td></tr><tr><td>false_positive_sample.py</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>line 30 SS004</td><td>-</td></tr><tr><td>vulnerable_config.json</td><td>5</td><td>5</td><td>5</td><td>0</td><td>0</td><td>-</td><td>-</td></tr><tr><td>vulnerable_config.env</td><td>4</td><td>4</td><td>4</td><td>0</td><td>0</td><td>-</td><td>-</td></tr></table><ul><li>True positives: 26</li><li>False positives: 1</li><li>False negatives: 0</li><li>Precision = TP / (TP + FP) = 0.9630</li><li>Recall = TP / (TP + FN) = 1.0000</li><li>F1 = 2PR / (P + R) = 0.9812</li><li>Labelled benign lines: 48, of which flagged: 1</li></ul><h3>Detection metrics - confidence &gt;= MEDIUM</h3><table><tr><th>Sample</th><th>Expected</th><th>Reported</th><th>TP</th><th>FP</th><th>FN</th><th>FP items</th><th>FN items</th></tr><tr><td>vulnerable_sample.py</td><td>11</td><td>11</td><td>11</td><td>0</td><td>0</td><td>-</td><td>-</td></tr><tr><td>secure_sample.py</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td><td>-</td></tr><tr><td>mixed_sample.py</td><td>6</td><td>5</td><td>5</td><td>0</td><td>1</td><td>-</td><td>line 25 SS001</td></tr><tr><td>false_positive_sample.py</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>line 30 SS004</td><td>-</td></tr><tr><td>vulnerable_config.json</td><td>5</td><td>5</td><td>5</td><td>0</td><td>0</td><td>-</td><td>-</td></tr><tr><td>vulnerable_config.env</td><td>4</td><td>4</td><td>4</td><td>0</td><td>0</td><td>-</td><td>-</td></tr></table><ul><li>True positives: 25</li><li>False positives: 1</li><li>False negatives: 1</li><li>Precision = TP / (TP + FP) = 0.9615</li><li>Recall = TP / (TP + FN) = 0.9615</li><li>F1 = 2PR / (P + R) = 0.9615</li><li>Labelled benign lines: 48, of which flagged: 1</li></ul><h3>Before and after remediation (vulnerable_sample.py)</h3><table><tr><th>Scenario</th><th>Before</th><th>After</th><th>Resolved</th><th>Remaining</th><th>New</th><th>Reduction</th><th>Risk before</th><th>Risk after</th></tr><tr><td>Secure rewrite (secure_sample.py)</td><td>11</td><td>0</td><td>11</td><td>0</td><td>0</td><td>100.0%</td><td>100</td><td>0</td></tr><tr><td>Automatic replacements only</td><td>11</td><td>3</td><td>8</td><td>3</td><td>0</td><td>72.7%</td><td>100</td><td>60</td></tr></table><p>Automatic replacements applied: 8; findings needing manual changes: 3 (rules: SS001, SS003, SS004).</p><h3>Automated test counts</h3><ul><li>pytest: 129 collected results - 129 passed, 0 failed, 0 errors (<code>129 passed</code>, source evidence/test_results/pytest_latest.txt)</li><li>Browser (Playwright) journey: 25 steps - 25 passed, 0 failed (executed 2026-11-30T21:13:16+05:30)</li></ul></div>
+<div class="foot">This is a rendered technical evidence page produced from the files and recorded outputs named above. It is not an IDE or terminal screenshot.</div>
+</div></body></html>

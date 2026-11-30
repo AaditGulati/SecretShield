@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>TECH_19 - Threat model</title><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f1f5f9; color: #0f172a; font: 15px/1.5 "Segoe UI", Arial, sans-serif; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 22px 28px 30px; }
+.banner { background: #0b1220; color: #e2e8f0; padding: 12px 18px; border-radius: 10px; font-size: 13px; letter-spacing: .02em; }
+.banner b { color: #5eead4; }
+h1 { font-size: 24px; margin: 18px 0 4px; }
+.desc { color: #475569; margin: 0 0 14px; }
+h2 { font-size: 17px; margin: 22px 0 8px; }
+.src { font-size: 12.5px; color: #475569; background: #e2e8f0; border-radius: 6px; padding: 6px 10px; margin-bottom: 6px; font-family: Consolas, monospace; }
+.missing { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 10px 14px; border-radius: 8px; }
+pre { margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 12px 0; overflow: hidden; font: 13px/1.5 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; word-break: break-word; }
+pre .ln { display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: #64748b; user-select: none; }
+pre .row { display: block; padding: 0 14px 0 0; }
+pre.log .row { padding-left: 14px; }
+table { border-collapse: collapse; width: 100%; background: #fff; font-size: 13.5px; margin: 6px 0 10px; }
+th, td { border: 1px solid #cbd5e1; padding: 6px 9px; text-align: left; vertical-align: top; }
+th { background: #e2e8f0; }
+code { background: #e2e8f0; padding: 1px 5px; border-radius: 4px; font: 12.5px Consolas, monospace; }
+.md p, .md li { max-width: 1180px; }
+.svg { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; }
+.svg svg { width: 100%; height: auto; }
+.foot { margin-top: 18px; font-size: 12px; color: #64748b; }
+</style></head>
+<body><div class="wrap">
+<div class="banner"><b>Technical Evidence — Rendered Source Excerpts and Recorded Execution Logs</b><br>SecretShield v1.0.0 | TECH_19 | generated 2026-11-30T21:15:14+05:30 by scripts/build_tech_evidence.py</div>
+<h1>TECH_19 - Threat model</h1><p class="desc">Data flow, trust boundaries and the STRIDE-based risk table from docs/THREAT_MODEL.md.</p>
+<h2>Data-flow and trust-boundary diagram</h2><div class="src">evidence/diagrams/threat_model_dataflow.svg | 8,251 bytes | modified 2026-11-30T21:15:14+05:30 | sha256 4c6e6149aabd5119...</div><div class="svg"><svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="640" fill="#ffffff"/>
+<text x="640.0" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">SecretShield data flow, trust boundaries and threats (T01-T13)</text>
+<rect x="30" y="110" width="220" height="92" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+<text x="44" y="136" font-size="15" font-weight="700" fill="#0f172a">User</text>
+<text x="44" y="158" font-size="12.5" fill="#475569">pastes / uploads code</text>
+<text x="44" y="176" font-size="12.5" fill="#475569">or runs the CLI</text>
+<text x="44" y="194" font-size="12.5" fill="#475569">(untrusted input)</text>
+<rect x="30" y="290" width="220" height="92" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+<text x="44" y="316" font-size="15" font-weight="700" fill="#0f172a">Source code under test</text>
+<text x="44" y="338" font-size="12.5" fill="#475569">may contain real secrets (T01)</text>
+<text x="44" y="356" font-size="12.5" fill="#475569">may be malicious, huge,</text>
+<text x="44" y="374" font-size="12.5" fill="#475569">binary or malformed</text>
+<rect x="192" y="279" width="54" height="22" rx="11" fill="#fee2e2" stroke="#dc2626"/>
+<text x="219" y="294" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">T01</text>
+<rect x="290" y="70" width="700" height="520" rx="14" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="306" y="94" font-size="14" font-weight="600" fill="#0f766e">Trust boundary 1: SecretShield process on 127.0.0.1</text>
+<rect x="320" y="110" width="300" height="110" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<text x="334" y="136" font-size="15" font-weight="700" fill="#0f172a">Input validation</text>
+<text x="334" y="158" font-size="12.5" fill="#475569">extension allow-list (T06)</text>
+<text x="334" y="176" font-size="12.5" fill="#475569">size limit before read (T05)</text>
+<text x="334" y="194" font-size="12.5" fill="#475569">binary / UTF-8 checks (T06)</text>
+<text x="334" y="212" font-size="12.5" fill="#475569">filename sanitising (T07)</text>
+<rect x="562" y="99" width="54" height="22" rx="11" fill="#fee2e2" stroke="#dc2626"/>
+<text x="589" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">T05</text>
+<rect x="320" y="260" width="300" height="110" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<text x="334" y="286" font-size="15" font-weight="700" fill="#0f172a">Detection engine</text>
+<text x="334" y="308" font-size="12.5" fill="#475569">text-only regex matching (T04)</text>
+<text x="334" y="326" font-size="12.5" fill="#475569">no eval / exec / import</text>
+<text x="334" y="344" font-size="12.5" fill="#475569">context filters (T08)</text>
+<text x="334" y="362" font-size="12.5" fill="#475569">documented blind spots (T09)</text>
+<rect x="562" y="249" width="54" height="22" rx="11" fill="#fee2e2" stroke="#dc2626"/>
+<text x="589" y="264" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">T04</text>
+<rect x="660" y="110" width="300" height="110" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<text x="674" y="136" font-size="15" font-weight="700" fill="#0f172a">Findings + masking</text>
+<text x="674" y="158" font-size="12.5" fill="#475569">fixed ******** mask (T02)</text>
+<text x="674" y="176" font-size="12.5" fill="#475569">raw span internal only</text>
+<text x="674" y="194" font-size="12.5" fill="#475569">no persistence (T11)</text>
+<rect x="902" y="99" width="54" height="22" rx="11" fill="#fee2e2" stroke="#dc2626"/>
+<text x="929" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">T02</text>
+<rect x="660" y="260" width="300" height="110" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<text x="674" y="286" font-size="15" font-weight="700" fill="#0f172a">Remediation + verification</text>
+<text x="674" y="308" font-size="12.5" fill="#475569">simple single-line fixes only</text>
+<text x="674" y="326" font-size="12.5" fill="#475569">edits an in-memory copy (T10)</text>
+<text x="674" y="344" font-size="12.5" fill="#475569">rescan with the same engine</text>
+<rect x="902" y="249" width="54" height="22" rx="11" fill="#fee2e2" stroke="#dc2626"/>
+<text x="929" y="264" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">T10</text>
+<rect x="320" y="420" width="640" height="84" rx="10" fill="#ecfeff" stroke="#334155" stroke-width="1.6"/>
+<text x="334" y="446" font-size="15" font-weight="700" fill="#0f172a">Presentation boundary (trust boundary 2)</text>
+<text x="334" y="468" font-size="12.5" fill="#475569">Streamlit views: values html-escaped (T07)  |  reports: masked + escaped, no scripts, CSP (T03)</text>
+<text x="334" y="486" font-size="12.5" fill="#475569">Local: 127.0.0.1, XSRF on, telemetry off (T12)  |  hosted public demo: no visitor input (T13)</text>
+<rect x="902" y="409" width="54" height="22" rx="11" fill="#fee2e2" stroke="#dc2626"/>
+<text x="929" y="424" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">T03</text>
+<rect x="1030" y="110" width="220" height="92" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+<text x="1044" y="136" font-size="15" font-weight="700" fill="#0f172a">Browser on same host</text>
+<text x="1044" y="158" font-size="12.5" fill="#475569">renders escaped views</text>
+<text x="1044" y="176" font-size="12.5" fill="#475569">(T07, T12)</text>
+<rect x="1030" y="290" width="220" height="92" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+<text x="1044" y="316" font-size="15" font-weight="700" fill="#0f172a">Exported report</text>
+<text x="1044" y="338" font-size="12.5" fill="#475569">JSON / HTML, masked,</text>
+<text x="1044" y="356" font-size="12.5" fill="#475569">user-controlled storage</text>
+<rect x="1030" y="470" width="220" height="92" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="1044" y="496" font-size="15" font-weight="700" fill="#0f172a">Network</text>
+<text x="1044" y="518" font-size="12.5" fill="#475569">not used by the engine;</text>
+<text x="1044" y="536" font-size="12.5" fill="#475569">trust boundary 3 (T12);</text>
+<text x="1044" y="554" font-size="12.5" fill="#475569">hosted demo: boundary 4 (T13)</text>
+<polyline points="250,156 320,156" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="250,336 285,336 285,190 320,190" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="470,220 470,260" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="620,300 640,300 640,165 660,165" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="810,220 810,260" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="810,370 810,420" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="960,450 1000,450 1000,156 1030,156" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="960,480 1010,480 1010,336 1030,336" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="1140,470 1140,382" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="1150" y="432" font-size="12" font-weight="400" fill="#94a3b8">no connection</text>
+<text x="320" y="548" font-size="12.5" font-weight="400" fill="#475569">T08 false positives and T09 false negatives are reliability threats of the rule set; T10 improper remediation</text>
+<text x="320" y="568" font-size="12.5" font-weight="400" fill="#475569">is limited by applying fixes only to a copy and verifying with a rescan. See docs/THREAT_MODEL.md for all 12 threats.</text>
+</svg>
+</div><h2>Risk table</h2><div class="src">docs/THREAT_MODEL.md | 9,744 bytes | modified 2026-11-30T21:11:10+05:30 | sha256 96c4ceb2f6abb69a...</div><div class="md"><h3>Risk table</h3><table><tr><th>ID</th><th>Threat</th><th>Affected component</th><th>Potential impact</th><th>Likelihood</th><th>Risk</th><th>Implemented control</th><th>Verification method</th><th>Residual risk</th></tr><tr><td>T01</td><td>Accidental credential exposure in source code (the problem being addressed)</td><td>User&#x27;s source code</td><td>High - unauthorised access with a legitimate credential</td><td>High</td><td>High</td><td>Rules SS001-SS005, plain-language risk explanation, remediation and rotation advice</td><td><code>test_each_category_is_detected</code>, <code>scripts/evaluate.py</code> metrics</td><td>Medium - secrets in unsupported formats or names are missed</td></tr><tr><td>T02</td><td>Secret leakage through scanner output (UI, CLI)</td><td><code>scanner.py</code>, <code>app.py</code>, <code>cli.py</code></td><td>High</td><td>Medium</td><td>High</td><td>Fixed 8-character mask, raw span kept internal, <code>mask_source</code> for code views</td><td><code>test_findings_never_contain_raw_secrets</code>, <code>test_cli_output_contains_no_raw_secrets</code>, <code>test_mask_source_hides_detected_values</code>, browser step 8 &quot;Check masked credentials&quot;</td><td>Low - the editable workspace deliberately shows the user&#x27;s own code in their session</td></tr><tr><td>T03</td><td>Secret leakage through downloaded reports</td><td><code>reporting.py</code></td><td>High</td><td>Medium</td><td>High</td><td>Reports built only from masked exports; no source lines; base filename only</td><td><code>test_json_and_html_reports_contain_no_secrets</code>, <code>test_report_uses_base_filename_only</code>, browser steps 18-19 (downloaded report validated, 0 known synthetic values present)</td><td>Low - variable names and line numbers are still disclosed</td></tr><tr><td>T04</td><td>Malicious uploaded source code (execution)</td><td><code>scanner.py</code>, <code>utils.py</code></td><td>Critical</td><td>Low</td><td>Medium</td><td>Input treated as text; no <code>eval</code>, <code>exec</code>, <code>import</code>, <code>pickle</code> or <code>shell=True</code></td><td><code>test_scanned_code_is_never_executed</code>, <code>test_engine_has_no_dangerous_calls</code></td><td>Low</td></tr><tr><td>T05</td><td>Oversized input causing resource exhaustion</td><td><code>utils.py</code>, <code>app.py</code>, Streamlit upload</td><td>Medium</td><td>Medium</td><td>Medium</td><td>1,048,576-byte limit checked before reading, <code>maxUploadSize = 2</code>, 4,000-character line truncation, bounded regex quantifiers</td><td><code>test_oversized_file_is_rejected_before_reading</code>, <code>test_file_at_exact_limit_is_accepted</code>, <code>test_regex_performance_on_pathological_input</code>, browser step 22</td><td>Low - a 1 MB file is still processed in memory</td></tr><tr><td>T06</td><td>Malformed or binary input</td><td><code>utils.py</code></td><td>Low</td><td>Medium</td><td>Low</td><td>NUL-byte check, strict UTF-8 decoding, controlled <code>ScanError</code> messages</td><td><code>test_binary_file_is_rejected</code>, <code>test_invalid_utf8_is_rejected</code>, <code>test_malformed_content_does_not_crash</code></td><td>Low - UTF-16 files are rejected instead of scanned</td></tr><tr><td>T07</td><td>HTML or script injection through user-controlled content</td><td><code>app.py</code>, <code>reporting.py</code></td><td>Medium</td><td>Medium</td><td>Medium</td><td><code>html.escape</code> on every dynamic value, filename sanitising, script-free HTML report with restrictive CSP</td><td><code>test_html_report_escapes_user_controlled_content</code>, <code>test_html_report_has_no_scripts_and_restrictive_csp</code>, <code>test_unusual_filenames_are_sanitized</code></td><td>Low - future UI changes must keep escaping</td></tr><tr><td>T08</td><td>False-positive findings</td><td><code>rules.py</code>, <code>scanner.py</code></td><td>Low - wasted review time</td><td>Medium</td><td>Low</td><td>Context validation, placeholder and env-reference filters, non-secret name suffixes, confidence levels</td><td><code>scripts/evaluate.py</code> (FP count and items), false-positive sample</td><td>Medium - rule-based heuristics cannot understand intent</td></tr><tr><td>T09</td><td>False-negative findings</td><td><code>rules.py</code></td><td>High - false sense of security</td><td>Medium</td><td>High</td><td>Zero-finding caveat in UI and reports, documented limitations</td><td><code>scripts/evaluate.py</code>, <code>scripts/compare_tools.py</code> experiments</td><td>High for unsupported patterns (multi-line strings, runtime-built values, other formats)</td></tr><tr><td>T10</td><td>Improper automated remediation</td><td><code>remediation.py</code></td><td>Medium - broken code or false confidence</td><td>Medium</td><td>Medium</td><td>Automatic replacements only for simple single-line patterns; everything else is manual guidance; edits apply to a copy; verification rescan</td><td><code>test_apply_fixes_on_vulnerable_sample</code>, <code>test_unsupported_pattern_returns_manual_guidance</code>, verification step</td><td>Medium - a rescan does not prove the program still works</td></tr><tr><td>T11</td><td>Accidental persistent storage of code or secrets</td><td><code>app.py</code>, <code>cli.py</code></td><td>Medium</td><td>Low</td><td>Low</td><td>In-memory session only; uploads never written; CLI writes only an explicit <code>--output</code> file and refuses to overwrite the input</td><td><code>test_scanning_does_not_modify_or_copy_files</code>, <code>test_cli_refuses_to_overwrite_input</code></td><td>Low - user-saved downloads are outside SecretShield&#x27;s control</td></tr><tr><td>T12</td><td>Unintended external exposure of the local application</td><td>Streamlit server configuration, <code>deployment.py</code></td><td>High</td><td>Low</td><td>Medium</td><td>Launch flag <code>--server.address 127.0.0.1</code> (used by every script and documented command); full input features only for loopback clients, so a server started without the flag still gives other machines the input-free public demo mode; XSRF protection, telemetry off, headless</td><td>Recorded server logs show <code>127.0.0.1</code>; <code>test_non_loopback_client_gets_public_mode</code>; browser test (loopback, local mode, 25/25)</td><td>Low - <code>st.context.ip_address</code> is derived from the TCP peer; a local reverse proxy would make remote clients look like loopback. No authentication (out of scope).</td></tr><tr><td>T13</td><td>Visitors submitting real code or secrets to the hosted demo; abuse of the public instance</td><td><code>app.py</code> public demo mode, Streamlit Community Cloud</td><td>High - third-party processing of someone&#x27;s real credentials</td><td>Medium (without controls)</td><td>High</td><td>Public demo mode is forced by the <code>SECRETSHIELD_PUBLIC_DEMO</code> secret and by Community Cloud detection, and cannot be turned off by a visitor. No paste, upload or editable widgets are rendered. <code>run_public_scan</code> ignores session text and re-reads the bundled sample, rejecting unknown names. <code>run_rescan</code> accepts only the original sample, <code>apply_fixes</code> output or <code>secure_sample.py</code>. All displayed code is masked. The privacy text states that processing happens on the cloud server</td><td><code>tests/test_deployment.py</code> (no inputs rendered, injected session text ignored, tampered sample name rejected, rescan allow-list, no raw values on any page); <code>scripts/deployment_test.py</code> against the local public-mode server and the live URL</td><td>Low - the platform&#x27;s own logging and usage statistics are outside SecretShield&#x27;s control; the deliberately vulnerable synthetic samples are public (fake values only)</td></tr></table></div>
+<div class="foot">This is a rendered technical evidence page produced from the files and recorded outputs named above. It is not an IDE or terminal screenshot.</div>
+</div></body></html>
