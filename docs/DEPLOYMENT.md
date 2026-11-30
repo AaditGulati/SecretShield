@@ -69,3 +69,12 @@ python scripts/build_evidence_index.py
 ```
 
 Results are written to `evidence/deployment/local_precheck/` and `evidence/deployment/live/`. Each folder holds `deployment_test_results.{json,md}`, the downloaded reports and `screenshots/DEP_*.png` with a SHA-256 manifest. The deployment record (URLs, commit, settings, dates) is `evidence/deployment/DEPLOYMENT_RECORD.md`.
+
+## Verified URLs (2026-11-30)
+
+| | URL |
+|---|---|
+| Public app | https://aaditgulati-secretshield-app-pvehcy.streamlit.app/ |
+| GitHub | https://github.com/AaditGulati/SecretShield |
+
+Live Playwright journey: **17/17 passed** (`evidence/deployment/live/deployment_test_results.md`).

@@ -1,6 +1,11 @@
 # SecretShield
 
-**Explainable hardcoded secret detection and remediation**, a local-first academic prototype (CSSF4017P, Track D, Unit IV, CO4). A synthetic-sample-only public demo is hosted on Streamlit Community Cloud (see [Public demo mode and deployment](#public-demo-mode-and-deployment)).
+**Explainable hardcoded secret detection and remediation**, a local-first academic prototype (CSSF4017P, Track D, Unit IV, CO4).
+
+- **Public demo (synthetic samples only):** https://aaditgulati-secretshield-app-pvehcy.streamlit.app/
+- **Source repository:** https://github.com/AaditGulati/SecretShield
+
+See [Public demo mode and deployment](#public-demo-mode-and-deployment) and `docs/DEPLOYMENT.md`.
 
 SecretShield scans source code for hardcoded passwords, API keys, tokens, private keys and database connection strings (CWE-798). It explains each finding in plain language, helps you replace it with a secure pattern in a copy of the code, verifies the fix with a rescan and exports a sanitized report. Detected values are masked everywhere.
 
@@ -76,7 +81,7 @@ The hosted copy runs in **public demo mode** (`deployment.py`):
 
 Public demo mode is fail-safe: a visitor cannot switch it off. The scan re-reads the bundled sample file on the server and ignores any session text, and the rescan accepts only the original sample, the suggested replacements or `secure_sample.py` (see `tests/test_deployment.py`).
 
-Deployment steps, settings and the recorded evidence are in `docs/DEPLOYMENT.md` and `evidence/deployment/`.
+Deployment steps, settings and the recorded evidence are in `docs/DEPLOYMENT.md` and `evidence/deployment/` (including the live 17/17 Playwright verification and `DEP_*` screenshots).
 
 ## CLI usage
 

@@ -1,6 +1,6 @@
 # SecretShield Evidence Index
 
-Generated: 2026-11-30T21:38:46+05:30 by `python scripts/build_evidence_index.py`
+Generated: 2026-11-30T22:20:02+05:30 by `python scripts/build_evidence_index.py`
 
 All application screenshots were captured automatically with Playwright (Chromium) from the real application running on 127.0.0.1 in local mode. Deployment screenshots were captured the same way from a local server in public demo mode (pre-check) and from the public Streamlit Community Cloud URL (live). Technical evidence images are rendered HTML pages built from real source files and recorded command outputs; they are labelled "Technical Evidence — Rendered Source Excerpts and Recorded Execution Logs" and are not IDE or terminal screenshots.
 
@@ -9,9 +9,9 @@ All application screenshots were captured automatically with Playwright (Chromiu
 - Application screenshots: 28 (expected 28)
 - Technical evidence images: 21 (TECH_01-TECH_20 required; TECH_21 is an additional genuine debugging record)
 - Deployment pre-check screenshots: 12
-- Live deployment screenshots: 0 (not captured yet)
-- Images verified (exists, non-empty, valid PNG, dimensions, SHA-256 matches manifest): 61 of 61
-- Byte-identical duplicates: none
+- Live deployment screenshots: 12
+- Images verified (exists, non-empty, valid PNG, dimensions, SHA-256 matches manifest): 73 of 73
+- Byte-identical duplicates: DEP_12, DEP_12
 - Near-duplicate detection: not automated; each screenshot was produced from a distinct application state by the capture script.
 - Problems: none
 - Gallery: `evidence/gallery.html`; contact sheet: `evidence/contact_sheet_screenshots.png`
@@ -92,6 +92,23 @@ All application screenshots were captured automatically with Playwright (Chromiu
 | DEP_11 | `evidence/deployment/local_precheck/screenshots/DEP_11_mixed_sample_result.png` | 2026-11-30T21:38:04+05:30 | Scan result for mixed_sample.py in public demo mode. | Public demo mode | `python scripts/deployment_test.py --local` | 8. Deployment | Browser screenshot of the running application (Playwright, Chromium) | Captured and verified (980x236, 23,853 bytes) | Local server started with SECRETSHIELD_PUBLIC_DEMO=1 on 127.0.0.1; not the hosted copy. |
 | DEP_12 | `evidence/deployment/local_precheck/screenshots/DEP_12_about_processing_location.png` | 2026-11-30T21:38:09+05:30 | About page: security controls and local vs hosted processing statements. | Public demo mode | `python scripts/deployment_test.py --local` | 8. Deployment | Browser screenshot of the running application (Playwright, Chromium) | Captured and verified (980x861, 148,861 bytes) | Local server started with SECRETSHIELD_PUBLIC_DEMO=1 on 127.0.0.1; not the hosted copy. |
 
+## Live deployment screenshots
+
+| Evidence ID | File | Captured | Caption | Feature | Command | Report section | Evidence type | Status | Limitations |
+|---|---|---|---|---|---|---|---|---|---|
+| DEP_01 | `evidence/deployment/live/screenshots/DEP_01_public_overview.png` | 2026-11-30T22:17:55+05:30 | Public URL opened in Chromium: overview page with the Public demo mode sidebar notice. | Public demo mode | `python scripts/deployment_test.py --url <public URL>` | 8. Deployment | Browser screenshot of the running application (Playwright, Chromium) | Captured and verified (1440x1000, 250,272 bytes) | Captured from the public Streamlit Community Cloud URL; the hosted app may sleep when idle. |
+| DEP_02 | `evidence/deployment/live/screenshots/DEP_02_cloud_privacy_notice.png` | 2026-11-30T22:17:57+05:30 | Privacy statement shown in public demo mode (cloud-server processing, no visitor input). | Public demo mode | `python scripts/deployment_test.py --url <public URL>` | 8. Deployment | Browser screenshot of the running application (Playwright, Chromium) | Captured and verified (482x289, 44,217 bytes) | Captured from the public Streamlit Community Cloud URL; the hosted app may sleep when idle. |
+| DEP_03 | `evidence/deployment/live/screenshots/DEP_03_scan_page_no_code_inputs.png` | 2026-11-30T22:17:58+05:30 | Scanner in public demo mode: no paste box, no filename field and no file upload. | Public demo mode | `python scripts/deployment_test.py --url <public URL>` | 8. Deployment | Browser screenshot of the running application (Playwright, Chromium) | Captured and verified (1440x1000, 136,922 bytes) | Captured from the public Streamlit Community Cloud URL; the hosted app may sleep when idle. |
+| DEP_04 | `evidence/deployment/live/screenshots/DEP_04_sample_masked_preview.png` | 2026-11-30T22:18:03+05:30 | Synthetic vulnerable sample selected; read-only preview with detected values masked. | Public demo mode | `python scripts/deployment_test.py --url <public URL>` | 8. Deployment | Browser screenshot of the running application (Playwright, Chromium) | Captured and verified (1440x1000, 187,717 bytes) | Captured from the public Streamlit Community Cloud URL; the hosted app may sleep when idle. |
+| DEP_05 | `evidence/deployment/live/screenshots/DEP_05_scan_result.png` | 2026-11-30T22:18:05+05:30 | Scan result for vulnerable_sample.py produced by the server. | Public demo mode | `python scripts/deployment_test.py --url <public URL>` | 8. Deployment | Browser screenshot of the running application (Playwright, Chromium) | Captured and verified (980x236, 25,178 bytes) | Captured from the public Streamlit Community Cloud URL; the hosted app may sleep when idle. |
+| DEP_06 | `evidence/deployment/live/screenshots/DEP_06_findings_table.png` | 2026-11-30T22:18:08+05:30 | Findings table with masked values only. | Public demo mode | `python scripts/deployment_test.py --url <public URL>` | 8. Deployment | Browser screenshot of the running application (Playwright, Chromium) | Captured and verified (980x685, 88,598 bytes) | Captured from the public Streamlit Community Cloud URL; the hosted app may sleep when idle. |
+| DEP_07 | `evidence/deployment/live/screenshots/DEP_07_readonly_workspace.png` | 2026-11-30T22:18:11+05:30 | Read-only corrected-code view after applying the suggested replacements. | Public demo mode | `python scripts/deployment_test.py --url <public URL>` | 8. Deployment | Browser screenshot of the running application (Playwright, Chromium) | Captured and verified (980x934, 149,488 bytes) | Captured from the public Streamlit Community Cloud URL; the hosted app may sleep when idle. |
+| DEP_08 | `evidence/deployment/live/screenshots/DEP_08_verification_partial.png` | 2026-11-30T22:18:14+05:30 | Verification rescan after automatic replacements: resolved and remaining findings. | Public demo mode | `python scripts/deployment_test.py --url <public URL>` | 8. Deployment | Browser screenshot of the running application (Playwright, Chromium) | Captured and verified (980x311, 28,047 bytes) | Captured from the public Streamlit Community Cloud URL; the hosted app may sleep when idle. |
+| DEP_09 | `evidence/deployment/live/screenshots/DEP_09_verification_secure_reference.png` | 2026-11-30T22:18:17+05:30 | Verification rescan of the secure reference version: zero findings. | Public demo mode | `python scripts/deployment_test.py --url <public URL>` | 8. Deployment | Browser screenshot of the running application (Playwright, Chromium) | Captured and verified (980x332, 31,321 bytes) | Captured from the public Streamlit Community Cloud URL; the hosted app may sleep when idle. |
+| DEP_10 | `evidence/deployment/live/screenshots/DEP_10_security_report.png` | 2026-11-30T22:18:20+05:30 | Sanitized security report showing Public demo mode and processing location. | Public demo mode | `python scripts/deployment_test.py --url <public URL>` | 8. Deployment | Browser screenshot of the running application (Playwright, Chromium) | Captured and verified (980x1658, 214,700 bytes) | Captured from the public Streamlit Community Cloud URL; the hosted app may sleep when idle. |
+| DEP_11 | `evidence/deployment/live/screenshots/DEP_11_mixed_sample_result.png` | 2026-11-30T22:18:26+05:30 | Scan result for mixed_sample.py in public demo mode. | Public demo mode | `python scripts/deployment_test.py --url <public URL>` | 8. Deployment | Browser screenshot of the running application (Playwright, Chromium) | Captured and verified (980x236, 23,589 bytes) | Captured from the public Streamlit Community Cloud URL; the hosted app may sleep when idle. |
+| DEP_12 | `evidence/deployment/live/screenshots/DEP_12_about_processing_location.png` | 2026-11-30T22:18:30+05:30 | About page: security controls and local vs hosted processing statements. | Public demo mode | `python scripts/deployment_test.py --url <public URL>` | 8. Deployment | Browser screenshot of the running application (Playwright, Chromium) | Captured and verified (980x861, 148,861 bytes) | Captured from the public Streamlit Community Cloud URL; the hosted app may sleep when idle. |
+
 ## Logs, test results, reports and diagrams
 
 | File | Description | Produced by | Report section | Modified | Bytes | Status |
@@ -138,23 +155,32 @@ All application screenshots were captured automatically with Playwright (Chromiu
 | `evidence/logs/compare_tools_run02_output.txt` | Execution log | see file header | - | 2026-11-30T19:27:42+05:30 | 4,497 | Present |
 | `evidence/logs/run_all_checks_run01_output.txt` | Execution log | see file header | - | 2026-11-30T19:50:52+05:30 | 2,993 | Present |
 | `evidence/logs/run_all_checks_run02_final_output.txt` | Execution log | see file header | - | 2026-11-30T20:05:30+05:30 | 2,993 | Present |
-| `evidence/logs/run_all_checks_run03_deployment_output.txt` | Execution log | see file header | - | 2026-11-30T21:15:22+05:30 | 6,640 | Present |
+| `evidence/logs/run_all_checks_run03_deployment_output.txt` | Execution log | see file header | - | 2026-11-30T21:39:17+05:30 | 3,367 | Present |
 | `evidence/logs/streamlit_server_browser_test.log` | Execution log | see file header | - | 2026-11-30T20:41:05+05:30 | 287 | Present |
-| `evidence/logs/streamlit_server_run_all_checks.log` | Execution log | see file header | - | 2026-11-30T21:13:17+05:30 | 922 | Present |
+| `evidence/logs/streamlit_server_run_all_checks.log` | Execution log | see file header | - | 2026-11-30T21:45:55+05:30 | 988 | Present |
 | `evidence/logs/streamlit_server_screenshots.log` | Execution log | see file header | - | 2026-11-30T19:31:57+05:30 | 287 | Present |
 
 ## Deployment evidence files
 
 | File | Modified | Bytes |
 |---|---|---|
+| `evidence/deployment/DEPLOYMENT_RECORD.md` | 2026-11-30T22:19:48+05:30 | 1,196 |
 | `evidence/deployment/linux/wsl_ubuntu_pytest_output.txt` | 2026-11-30T21:10:10+05:30 | 11,731 |
+| `evidence/deployment/live/deployment_test_results.json` | 2026-11-30T22:18:36+05:30 | 12,064 |
+| `evidence/deployment/live/deployment_test_results.md` | 2026-11-30T22:18:36+05:30 | 5,874 |
+| `evidence/deployment/live/downloads/secretshield_report_vulnerable_sample_py.html` | 2026-11-30T22:18:19+05:30 | 7,183 |
+| `evidence/deployment/live/downloads/secretshield_report_vulnerable_sample_py.json` | 2026-11-30T22:18:18+05:30 | 24,436 |
+| `evidence/deployment/live/run_console.txt` | 2026-11-30T22:18:36+05:30 | 5,466 |
+| `evidence/deployment/live/screenshots/deployment_screenshots_manifest.json` | 2026-11-30T22:18:36+05:30 | 5,820 |
 | `evidence/deployment/local_precheck/deployment_test_results.json` | 2026-11-30T21:38:14+05:30 | 10,632 |
 | `evidence/deployment/local_precheck/deployment_test_results.md` | 2026-11-30T21:38:14+05:30 | 4,741 |
 | `evidence/deployment/local_precheck/downloads/secretshield_report_vulnerable_sample_py.html` | 2026-11-30T21:37:57+05:30 | 7,183 |
 | `evidence/deployment/local_precheck/downloads/secretshield_report_vulnerable_sample_py.json` | 2026-11-30T21:37:56+05:30 | 24,436 |
 | `evidence/deployment/local_precheck/run_all_checks_precheck_run01_failed_step5.txt` | 2026-11-30T21:15:14+05:30 | 3,086 |
 | `evidence/deployment/local_precheck/screenshots/deployment_screenshots_manifest.json` | 2026-11-30T21:38:14+05:30 | 5,940 |
-| `evidence/deployment/local_precheck/streamlit_server_public_mode.log` | 2026-11-30T21:38:14+05:30 | 949 |
+| `evidence/deployment/local_precheck/streamlit_server_public_mode.log` | 2026-11-30T21:45:55+05:30 | 1,015 |
+| `evidence/deployment/pre_publication_review.json` | 2026-11-30T21:47:56+05:30 | 42,012 |
+| `evidence/deployment/pre_publication_review.md` | 2026-11-30T21:47:56+05:30 | 5,991 |
 
 ## Chronological order of image evidence
 
@@ -219,6 +245,18 @@ All application screenshots were captured automatically with Playwright (Chromiu
 - 2026-11-30T21:37:58+05:30 - DEP_10 - `DEP_10_security_report.png`
 - 2026-11-30T21:38:04+05:30 - DEP_11 - `DEP_11_mixed_sample_result.png`
 - 2026-11-30T21:38:09+05:30 - DEP_12 - `DEP_12_about_processing_location.png`
+- 2026-11-30T22:17:55+05:30 - DEP_01 - `DEP_01_public_overview.png`
+- 2026-11-30T22:17:57+05:30 - DEP_02 - `DEP_02_cloud_privacy_notice.png`
+- 2026-11-30T22:17:58+05:30 - DEP_03 - `DEP_03_scan_page_no_code_inputs.png`
+- 2026-11-30T22:18:03+05:30 - DEP_04 - `DEP_04_sample_masked_preview.png`
+- 2026-11-30T22:18:05+05:30 - DEP_05 - `DEP_05_scan_result.png`
+- 2026-11-30T22:18:08+05:30 - DEP_06 - `DEP_06_findings_table.png`
+- 2026-11-30T22:18:11+05:30 - DEP_07 - `DEP_07_readonly_workspace.png`
+- 2026-11-30T22:18:14+05:30 - DEP_08 - `DEP_08_verification_partial.png`
+- 2026-11-30T22:18:17+05:30 - DEP_09 - `DEP_09_verification_secure_reference.png`
+- 2026-11-30T22:18:20+05:30 - DEP_10 - `DEP_10_security_report.png`
+- 2026-11-30T22:18:26+05:30 - DEP_11 - `DEP_11_mixed_sample_result.png`
+- 2026-11-30T22:18:30+05:30 - DEP_12 - `DEP_12_about_processing_location.png`
 
 ## Limitations
 

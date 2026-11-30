@@ -1,0 +1,311 @@
+{
+  "target": "live",
+  "url": "https://aaditgulati-secretshield-app-pvehcy.streamlit.app/",
+  "app_location": "iframe https://aaditgulati-secretshield-app-pvehcy.streamlit.app/~/+/",
+  "executed_at": "2026-11-30T22:18:36+05:30",
+  "executed_at_utc": "2026-11-30T16:48:36+00:00",
+  "browser": "Chromium 159.0.8154.6 (Playwright)",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "http_probes": [
+    {
+      "url": "https://aaditgulati-secretshield-app-pvehcy.streamlit.app/",
+      "status": 303,
+      "error": "The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nSee Other"
+    },
+    {
+      "url": "https://aaditgulati-secretshield-app-pvehcy.streamlit.app/~/+/_stcore/health",
+      "status": 200,
+      "final_url": "https://aaditgulati-secretshield-app-pvehcy.streamlit.app/~/+/_stcore/health",
+      "body_start": "ok"
+    }
+  ],
+  "ui_ready_seconds": 21.3,
+  "total": 17,
+  "passed": 17,
+  "failed": 0,
+  "console_errors": [
+    {
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 404 ()",
+      "url": "https://cdn.heapanalytics.com/js/heap-.js"
+    },
+    {
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 403 ()",
+      "url": "https://aaditgulati-secretshield-app-pvehcy.streamlit.app/api/v1/app/event/open"
+    },
+    {
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 404 ()",
+      "url": "https://aaditgulati-secretshield-app-pvehcy.streamlit.app/api/v2/user/details"
+    },
+    {
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 404 ()",
+      "url": "https://aaditgulati-secretshield-app-pvehcy.streamlit.app/api/v2/user/details"
+    },
+    {
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 404 ()",
+      "url": "https://aaditgulati-secretshield-app-pvehcy.streamlit.app/api/v2/user/details"
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "name": "Open the public URL",
+      "status": "PASSED",
+      "detail": "app found in iframe https://aaditgulati-secretshield-app-pvehcy.streamlit.app/~/+/; UI ready after 21.3s; page URL https://aaditgulati-secretshield-app-pvehcy.streamlit.app/",
+      "seconds": 0.97
+    },
+    {
+      "step": 2,
+      "name": "Public demo mode is active",
+      "status": "PASSED",
+      "detail": "sidebar shows 'Public demo mode'",
+      "seconds": 0.0
+    },
+    {
+      "step": 3,
+      "name": "Privacy statement distinguishes cloud processing",
+      "status": "PASSED",
+      "detail": "privacy card describes cloud-server processing and no visitor input",
+      "seconds": 1.5
+    },
+    {
+      "step": 4,
+      "name": "No paste box or file upload exists",
+      "status": "PASSED",
+      "detail": "0 textareas, 0 file inputs, 0 uploader widgets, 0 main-area text boxes",
+      "seconds": 1.69
+    },
+    {
+      "step": 5,
+      "name": "Load the synthetic vulnerable sample",
+      "status": "PASSED",
+      "detail": "preview masked; 0 of 12 known synthetic values visible",
+      "seconds": 4.64
+    },
+    {
+      "step": 6,
+      "name": "Scan and compare counts with the engine",
+      "status": "PASSED",
+      "detail": "UI matches engine: {'Total findings': '11', 'High severity': '7', 'Medium severity': '4', 'Low severity': '0'}, risk 100/100",
+      "seconds": 2.51
+    },
+    {
+      "step": 7,
+      "name": "Findings table is masked",
+      "status": "PASSED",
+      "detail": "11 findings rendered, values masked",
+      "seconds": 2.31
+    },
+    {
+      "step": 8,
+      "name": "Read-only workspace and suggested replacements",
+      "status": "PASSED",
+      "detail": "no textarea; replacements applied in read-only masked view",
+      "seconds": 3.55
+    },
+    {
+      "step": 9,
+      "name": "Verification rescan after automatic replacements",
+      "status": "PASSED",
+      "detail": "before/after/resolved = 11/3/8 (engine 11/3/8)",
+      "seconds": 2.53
+    },
+    {
+      "step": 10,
+      "name": "Verification rescan of the secure reference",
+      "status": "PASSED",
+      "detail": "0 findings after loading the secure reference",
+      "seconds": 3.15
+    },
+    {
+      "step": 11,
+      "name": "Download and validate the sanitized reports",
+      "status": "PASSED",
+      "detail": "downloaded secretshield_report_vulnerable_sample_py.json and secretshield_report_vulnerable_sample_py.html; 11 findings; verification after=0; 0 raw values",
+      "seconds": 3.39
+    },
+    {
+      "step": 12,
+      "name": "Secure sample",
+      "status": "PASSED",
+      "detail": "secure_sample.py: 0 findings (engine 0)",
+      "seconds": 2.21
+    },
+    {
+      "step": 13,
+      "name": "Mixed sample",
+      "status": "PASSED",
+      "detail": "mixed_sample.py: 6 findings (engine 6)",
+      "seconds": 3.56
+    },
+    {
+      "step": 14,
+      "name": "False-positive sample",
+      "status": "PASSED",
+      "detail": "false_positive_sample.py: 1 findings (engine 1)",
+      "seconds": 2.16
+    },
+    {
+      "step": 15,
+      "name": "About page processing location",
+      "status": "PASSED",
+      "detail": "About page states Public demo mode and both processing locations",
+      "seconds": 2.23
+    },
+    {
+      "step": 16,
+      "name": "Clear session",
+      "status": "PASSED",
+      "detail": "",
+      "seconds": 1.38
+    },
+    {
+      "step": 17,
+      "name": "Application remains functional; no leaks or errors",
+      "status": "PASSED",
+      "detail": "all pages reachable; 0 exceptions; 0 raw values across 9 page captures; 5 console errors in total (5 from the hosting wrapper)",
+      "seconds": 3.92
+    }
+  ],
+  "screenshots": [
+    {
+      "id": "DEP_01",
+      "file": "evidence/deployment/live/screenshots/DEP_01_public_overview.png",
+      "caption": "Public URL opened in Chromium: overview page with the Public demo mode sidebar notice.",
+      "captured_at": "2026-11-30T22:17:55+05:30",
+      "bytes": 250272,
+      "width": 1440,
+      "height": 1000,
+      "sha256": "69324abe18276e5cf7851bea171203878bcd9c245483932b452c5728818c3d81",
+      "type": "Browser screenshot of the running application (Playwright, Chromium)"
+    },
+    {
+      "id": "DEP_02",
+      "file": "evidence/deployment/live/screenshots/DEP_02_cloud_privacy_notice.png",
+      "caption": "Privacy statement shown in public demo mode (cloud-server processing, no visitor input).",
+      "captured_at": "2026-11-30T22:17:57+05:30",
+      "bytes": 44217,
+      "width": 482,
+      "height": 289,
+      "sha256": "9507ed42d94330e3981c0337196110375842f0c01d10e591089d65535834328e",
+      "type": "Browser screenshot of the running application (Playwright, Chromium)"
+    },
+    {
+      "id": "DEP_03",
+      "file": "evidence/deployment/live/screenshots/DEP_03_scan_page_no_code_inputs.png",
+      "caption": "Scanner in public demo mode: no paste box, no filename field and no file upload.",
+      "captured_at": "2026-11-30T22:17:58+05:30",
+      "bytes": 136922,
+      "width": 1440,
+      "height": 1000,
+      "sha256": "96ac36b3bc627f47dd8e8d7dfdad1c19c9b20808f2195ca5cc3da36a8fb4f6f4",
+      "type": "Browser screenshot of the running application (Playwright, Chromium)"
+    },
+    {
+      "id": "DEP_04",
+      "file": "evidence/deployment/live/screenshots/DEP_04_sample_masked_preview.png",
+      "caption": "Synthetic vulnerable sample selected; read-only preview with detected values masked.",
+      "captured_at": "2026-11-30T22:18:03+05:30",
+      "bytes": 187717,
+      "width": 1440,
+      "height": 1000,
+      "sha256": "5ae9ad603a5a4aaa89cafe2c8656cc916898fefa39506a2d87878e9622f06619",
+      "type": "Browser screenshot of the running application (Playwright, Chromium)"
+    },
+    {
+      "id": "DEP_05",
+      "file": "evidence/deployment/live/screenshots/DEP_05_scan_result.png",
+      "caption": "Scan result for vulnerable_sample.py produced by the server.",
+      "captured_at": "2026-11-30T22:18:05+05:30",
+      "bytes": 25178,
+      "width": 980,
+      "height": 236,
+      "sha256": "0ba65b347da56a298f1b1849fd1b94c6b182f4fe1f9ee992c72b8786fecc05aa",
+      "type": "Browser screenshot of the running application (Playwright, Chromium)"
+    },
+    {
+      "id": "DEP_06",
+      "file": "evidence/deployment/live/screenshots/DEP_06_findings_table.png",
+      "caption": "Findings table with masked values only.",
+      "captured_at": "2026-11-30T22:18:08+05:30",
+      "bytes": 88598,
+      "width": 980,
+      "height": 685,
+      "sha256": "ee930111c067ab9e3df942c28e58e9863842861b3399d688cf03bca5cea0c03b",
+      "type": "Browser screenshot of the running application (Playwright, Chromium)"
+    },
+    {
+      "id": "DEP_07",
+      "file": "evidence/deployment/live/screenshots/DEP_07_readonly_workspace.png",
+      "caption": "Read-only corrected-code view after applying the suggested replacements.",
+      "captured_at": "2026-11-30T22:18:11+05:30",
+      "bytes": 149488,
+      "width": 980,
+      "height": 934,
+      "sha256": "8c9e1375bbfbec0022278f877057746eab5d67f45dc16cd692023b01467aabd1",
+      "type": "Browser screenshot of the running application (Playwright, Chromium)"
+    },
+    {
+      "id": "DEP_08",
+      "file": "evidence/deployment/live/screenshots/DEP_08_verification_partial.png",
+      "caption": "Verification rescan after automatic replacements: resolved and remaining findings.",
+      "captured_at": "2026-11-30T22:18:14+05:30",
+      "bytes": 28047,
+      "width": 980,
+      "height": 311,
+      "sha256": "eef957ed9da06a0de28b1b8eeab5b2584acf75dddaf21dfe081b23feb4999226",
+      "type": "Browser screenshot of the running application (Playwright, Chromium)"
+    },
+    {
+      "id": "DEP_09",
+      "file": "evidence/deployment/live/screenshots/DEP_09_verification_secure_reference.png",
+      "caption": "Verification rescan of the secure reference version: zero findings.",
+      "captured_at": "2026-11-30T22:18:17+05:30",
+      "bytes": 31321,
+      "width": 980,
+      "height": 332,
+      "sha256": "7f128620268a506603645b2cd734ad0960bf80506a0213e9e9c456fd4f132af5",
+      "type": "Browser screenshot of the running application (Playwright, Chromium)"
+    },
+    {
+      "id": "DEP_10",
+      "file": "evidence/deployment/live/screenshots/DEP_10_security_report.png",
+      "caption": "Sanitized security report showing Public demo mode and processing location.",
+      "captured_at": "2026-11-30T22:18:20+05:30",
+      "bytes": 214700,
+      "width": 980,
+      "height": 1658,
+      "sha256": "b942a5ebd0fa22375c7abf44bce2c4dbd3bc8dacd310f77b696e769beb406658",
+      "type": "Browser screenshot of the running application (Playwright, Chromium)"
+    },
+    {
+      "id": "DEP_11",
+      "file": "evidence/deployment/live/screenshots/DEP_11_mixed_sample_result.png",
+      "caption": "Scan result for mixed_sample.py in public demo mode.",
+      "captured_at": "2026-11-30T22:18:26+05:30",
+      "bytes": 23589,
+      "width": 980,
+      "height": 236,
+      "sha256": "9f3300d1689115ba4154c9ffe18cdbfc19b9f65de3e3694d44584fa9ace69e81",
+      "type": "Browser screenshot of the running application (Playwright, Chromium)"
+    },
+    {
+      "id": "DEP_12",
+      "file": "evidence/deployment/live/screenshots/DEP_12_about_processing_location.png",
+      "caption": "About page: security controls and local vs hosted processing statements.",
+      "captured_at": "2026-11-30T22:18:30+05:30",
+      "bytes": 148861,
+      "width": 980,
+      "height": 861,
+      "sha256": "ee58a9b4c19cb4ce0eb1f9e602b291f3a19049a923965d47ab6ef5fcea49e7c1",
+      "type": "Browser screenshot of the running application (Playwright, Chromium)"
+    }
+  ]
+}
