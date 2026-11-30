@@ -1,8 +1,8 @@
 {
-  "executed_at": "2026-11-30T21:46:01+05:30",
-  "head_commit": "3bfb3f4935062dffa48b88e418a7e817de41acac",
-  "tracked_files": 218,
-  "tracked_bytes": 11434001,
+  "executed_at": "2026-11-30T21:47:56+05:30",
+  "head_commit": "e0c366b57e7ece3007c6f742574addde48f8f52e",
+  "tracked_files": 221,
+  "tracked_bytes": 11496314,
   "largest_files": [
     {
       "file": "evidence/contact_sheet_screenshots.png",
@@ -44,88 +44,88 @@
     "commits_scanned": 1,
     "findings": [
       {
-        "file": "evidence/browser_tests/downloads/secretshield_report_vulnerable_sample_py.json",
-        "line": 210,
-        "rule": "private-key",
-        "commit": "3bfb3f4935",
-        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
-      },
-      {
         "file": "evidence/deployment/local_precheck/downloads/secretshield_report_vulnerable_sample_py.json",
         "line": 210,
         "rule": "private-key",
-        "commit": "3bfb3f4935",
+        "commit": "e0c366b57e",
+        "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
+      },
+      {
+        "file": "evidence/browser_tests/downloads/secretshield_report_vulnerable_sample_py.json",
+        "line": 210,
+        "rule": "private-key",
+        "commit": "e0c366b57e",
         "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
       },
       {
         "file": "evidence/reports/secretshield_report_vulnerable_sample_py.json",
         "line": 210,
         "rule": "private-key",
-        "commit": "3bfb3f4935",
+        "commit": "e0c366b57e",
         "classification": "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"
       },
       {
         "file": "evidence/technical/html/TECH_10_synthetic_dataset.html",
         "line": 31,
         "rule": "private-key",
-        "commit": "3bfb3f4935",
+        "commit": "e0c366b57e",
         "classification": "Rendered excerpt of a synthetic sample or test file"
       },
       {
         "file": "evidence/technical/html/TECH_10_synthetic_dataset.html",
         "line": 31,
         "rule": "private-key",
-        "commit": "3bfb3f4935",
+        "commit": "e0c366b57e",
         "classification": "Rendered excerpt of a synthetic sample or test file"
       },
       {
         "file": "samples/vulnerable_config.json",
         "line": 12,
         "rule": "private-key",
-        "commit": "3bfb3f4935",
+        "commit": "e0c366b57e",
         "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
       },
       {
         "file": "tests/test_remediation.py",
         "line": 79,
         "rule": "generic-api-key",
-        "commit": "3bfb3f4935",
-        "classification": "Synthetic test fixture"
-      },
-      {
-        "file": "tests/test_scanner.py",
-        "line": 15,
-        "rule": "generic-api-key",
-        "commit": "3bfb3f4935",
-        "classification": "Synthetic test fixture"
-      },
-      {
-        "file": "samples/vulnerable_sample.py",
-        "line": 17,
-        "rule": "private-key",
-        "commit": "3bfb3f4935",
-        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
-      },
-      {
-        "file": "samples/vulnerable_sample.py",
-        "line": 17,
-        "rule": "private-key",
-        "commit": "3bfb3f4935",
-        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
-      },
-      {
-        "file": "tests/test_rules.py",
-        "line": 53,
-        "rule": "generic-api-key",
-        "commit": "3bfb3f4935",
+        "commit": "e0c366b57e",
         "classification": "Synthetic test fixture"
       },
       {
         "file": "tests/test_rules.py",
         "line": 18,
         "rule": "private-key",
-        "commit": "3bfb3f4935",
+        "commit": "e0c366b57e",
         "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_rules.py",
+        "line": 53,
+        "rule": "generic-api-key",
+        "commit": "e0c366b57e",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "tests/test_scanner.py",
+        "line": 15,
+        "rule": "generic-api-key",
+        "commit": "e0c366b57e",
+        "classification": "Synthetic test fixture"
+      },
+      {
+        "file": "samples/vulnerable_sample.py",
+        "line": 17,
+        "rule": "private-key",
+        "commit": "e0c366b57e",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
+      },
+      {
+        "file": "samples/vulnerable_sample.py",
+        "line": 17,
+        "rule": "private-key",
+        "commit": "e0c366b57e",
+        "classification": "Deliberately vulnerable synthetic sample (fake, non-functional values)"
       }
     ]
   },
@@ -367,6 +367,12 @@
         "line": 131,
         "rule": "Hex High Entropy String",
         "classification": "SHA-256 hash of an evidence file"
+      },
+      {
+        "file": "evidence/deployment/pre_publication_review.json",
+        "line": 3,
+        "rule": "Hex High Entropy String",
+        "classification": "Git commit hash recorded as evidence"
       },
       {
         "file": "evidence/reports/secretshield_report_vulnerable_sample_py.html",
@@ -1068,6 +1074,18 @@
       "classification": "Synthetic private-range test address (tests/test_deployment.py parameter)"
     },
     {
+      "file": "evidence/deployment/pre_publication_review.json",
+      "line": 1150,
+      "pattern": "E-mail address",
+      "classification": "GitHub no-reply address"
+    },
+    {
+      "file": "evidence/deployment/pre_publication_review.md",
+      "line": 83,
+      "pattern": "E-mail address",
+      "classification": "GitHub no-reply address"
+    },
+    {
       "file": "evidence/logs/run_all_checks/pytest.txt",
       "line": 28,
       "pattern": "Non-loopback IPv4 address",
@@ -1100,6 +1118,18 @@
     {
       "file": "evidence/test_results/pytest_latest.txt",
       "line": 29,
+      "pattern": "Non-loopback IPv4 address",
+      "classification": "Synthetic private-range test address (tests/test_deployment.py parameter)"
+    },
+    {
+      "file": "scripts/pre_publication_scan.py",
+      "line": 60,
+      "pattern": "Non-loopback IPv4 address",
+      "classification": "Synthetic private-range test address (tests/test_deployment.py parameter)"
+    },
+    {
+      "file": "scripts/pre_publication_scan.py",
+      "line": 60,
       "pattern": "Non-loopback IPv4 address",
       "classification": "Synthetic private-range test address (tests/test_deployment.py parameter)"
     },

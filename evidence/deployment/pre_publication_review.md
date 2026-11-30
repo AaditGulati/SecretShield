@@ -1,8 +1,8 @@
 # Pre-publication review (actual execution)
 
-- Executed: 2026-11-30T21:46:01+05:30 by `python scripts/pre_publication_scan.py`
-- Commit reviewed: `3bfb3f4935062dffa48b88e418a7e817de41acac`
-- Tracked files: 218 (11,434,001 bytes)
+- Executed: 2026-11-30T21:47:56+05:30 by `python scripts/pre_publication_scan.py`
+- Commit reviewed: `e0c366b57e7ece3007c6f742574addde48f8f52e`
+- Tracked files: 221 (11,496,314 bytes)
 - Overall: **PASSED** (0 unclassified items)
 
 Only file names, line numbers and rule names are recorded here; matched values are never stored.
@@ -36,13 +36,14 @@ Status: executed; 12 findings.
 
 ## detect-secrets (1.5.0, git-tracked files (detect-secrets default))
 
-Status: executed; 153 findings.
+Status: executed; 154 findings.
 
 | Classification | Type | Count |
 |---|---|---|
 | Deliberately vulnerable synthetic sample (fake, non-functional values) | Basic Auth Credentials | 4 |
 | Deliberately vulnerable synthetic sample (fake, non-functional values) | Private Key | 3 |
 | Deliberately vulnerable synthetic sample (fake, non-functional values) | Secret Keyword | 19 |
+| Git commit hash recorded as evidence | Hex High Entropy String | 1 |
 | Rendered excerpt of a synthetic sample or test file | Basic Auth Credentials | 2 |
 | Rendered excerpt of a synthetic sample or test file | Private Key | 3 |
 | Rule/pattern description or example in documentation | Basic Auth Credentials | 2 |
@@ -64,12 +65,16 @@ Patterns: Windows user-profile paths other than `<user>`, Linux home paths, e-ma
 |---|---|---|---|
 | `evidence/deployment/linux/wsl_ubuntu_pytest_output.txt` | 39 | Non-loopback IPv4 address | Synthetic private-range test address (tests/test_deployment.py parameter) |
 | `evidence/deployment/linux/wsl_ubuntu_pytest_output.txt` | 40 | Non-loopback IPv4 address | Synthetic private-range test address (tests/test_deployment.py parameter) |
+| `evidence/deployment/pre_publication_review.json` | 1150 | E-mail address | GitHub no-reply address |
+| `evidence/deployment/pre_publication_review.md` | 83 | E-mail address | GitHub no-reply address |
 | `evidence/logs/run_all_checks/pytest.txt` | 28 | Non-loopback IPv4 address | Synthetic private-range test address (tests/test_deployment.py parameter) |
 | `evidence/logs/run_all_checks/pytest.txt` | 29 | Non-loopback IPv4 address | Synthetic private-range test address (tests/test_deployment.py parameter) |
 | `evidence/technical/html/TECH_13_pytest_results.html` | 31 | Non-loopback IPv4 address | Synthetic private-range test address (tests/test_deployment.py parameter) |
 | `evidence/technical/html/TECH_13_pytest_results.html` | 31 | Non-loopback IPv4 address | Synthetic private-range test address (tests/test_deployment.py parameter) |
 | `evidence/test_results/pytest_latest.txt` | 28 | Non-loopback IPv4 address | Synthetic private-range test address (tests/test_deployment.py parameter) |
 | `evidence/test_results/pytest_latest.txt` | 29 | Non-loopback IPv4 address | Synthetic private-range test address (tests/test_deployment.py parameter) |
+| `scripts/pre_publication_scan.py` | 60 | Non-loopback IPv4 address | Synthetic private-range test address (tests/test_deployment.py parameter) |
+| `scripts/pre_publication_scan.py` | 60 | Non-loopback IPv4 address | Synthetic private-range test address (tests/test_deployment.py parameter) |
 | `tests/test_deployment.py` | 36 | Non-loopback IPv4 address | Synthetic private-range test address (tests/test_deployment.py parameter) |
 | `tests/test_deployment.py` | 36 | Non-loopback IPv4 address | Synthetic private-range test address (tests/test_deployment.py parameter) |
 

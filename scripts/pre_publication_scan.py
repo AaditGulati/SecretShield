@@ -44,6 +44,7 @@ CLASSES = [
     (re.compile(r"^samples/"), "Deliberately vulnerable synthetic sample (fake, non-functional values)"),
     (re.compile(r"^tests/"), "Synthetic test fixture"),
     (re.compile(r"^evidence/.*(manifest\.json|deployment_test_results\.json)$"), "SHA-256 hash of an evidence file"),
+    (re.compile(r"^evidence/deployment/(pre_publication_review\.json|DEPLOYMENT_RECORD\.md)$"), "Git commit hash recorded as evidence"),
     (re.compile(r"^evidence/(scan_results|reports|browser_tests/downloads|deployment/[^/]+/downloads)/"),
      "Sanitized SecretShield output (masked marker or ******** mask, no raw value)"),
     (re.compile(r"^evidence/technical/html/"), "Rendered excerpt of a synthetic sample or test file"),
